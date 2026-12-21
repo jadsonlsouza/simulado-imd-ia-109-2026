@@ -614,6 +614,7 @@ button:focus-visible {
 
 .q-stem p {
   margin: 0 0 0.85rem 0;
+  white-space: pre-line;
 }
 .q-stem p:last-child {
   margin-bottom: 0;

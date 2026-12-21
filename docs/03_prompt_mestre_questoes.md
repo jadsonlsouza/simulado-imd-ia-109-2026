@@ -48,8 +48,13 @@ Se tiver acesso à busca na web, confirme marcos legislativos recentes antes de 
 3. **Políticas Brasileiras de IA:** Diferencie a **EBIA (2021)** do **PBIA 2024–2028** (MCTI/CGEE, ~R$ 23 bi em supercomputação renovável, LLMs em português, setor público, capacitação e inovação produtiva).
 4. **LGPD (Lei nº 13.709/2018 — Art. 20):** O titular tem direito à **revisão de decisões tomadas unicamente com base em tratamento automatizado**, mas **NÃO** existe na redação vigente (alterada pela Lei nº 13.853/2019) a obrigatoriedade literal de que a revisão seja feita exclusivamente por "pessoa natural".
 5. **EaD na Graduação vs. EPT:** O **Decreto nº 12.456/2025** revogou o Decreto nº 9.057/2017 para a **Educação Superior** (extinguindo graduações 100% remotas e fixando pisos presenciais/síncronos); já os **Cursos Técnicos de Nível Médio (EPT)** do IMD regem-se pela LDB, Lei nº 14.645/2023, Res. CNE/CP nº 1/2021 e Res. 050/2020-CONSEPE.
-6. **Avaliação e Estrutura do IMD/UFRN:** No BIA, `IMD3000` (Projeto Integrador, 300h) **substitui** o TCC tradicional obrigatório; no Técnico em IA, o Módulo Integrador tem 160h, `PV` = Participação Virtual (Genome), `EV` = Exercícios no Ambiente Virtual, `AP` = Atividades Presenciais, `PP` = Prova Escrita Presencial, `RA` = Rendimento Acadêmico (peso 100 nas disciplinas presenciais), aprovação requer média >= 5,0, nota >= 3,0 em todas as disciplinas e participação mínima (frequência >= 75% ou `PV > 0` e `EV > 0` em todas as disciplinas no módulo integralmente a distância — ed. 2026); `SPM` = Setor de Produção Multimídia; `AGIR` = NIT da UFRN.
+6. **Referências Institucionais sem Decoreba Interna:** Conheça o perfil institucional do IMD/UFRN (atuação em cursos técnicos/EPT, graduação tecnológica, EaD/AVA, Projetos Integradores, Metrópole IA 360 e ecossistema de inovação), mas **NÃO transforme a prova em quiz de memorização de códigos de disciplinas (`IMD3000`, `IMD3011`, `IMD3201`), cargas horárias internas ou regras operacionais específicas do BIA/Genome**, salvo quando o dado pertencer a norma nacional pública (ex.: mínimo de 10% de extensão na Res. CNE/CES nº 7/2018) ou for fornecido no próprio enunciado como contexto.
 7. **Padrões Técnicos Atualizados:** Use **Manual de Oslo 4ª ed. (2018)** (2 tipos principais: Produto e Processo de Negócio), **Scrum Guide (2020)** (*Developers*, *accountabilities*, *Product Goal*, *self-managing*), **Portaria INPI/PR nº 411/2020** (IIC patenteável como Patente de Invenção se houver efeito técnico; código protegido por Direito Autoral na Lei nº 9.609/98) e **CAST UDL 3.0 (2024)**.
+
+### REGRA DE OURO DO PERFIL EBTT — INOVAÇÃO TECNOLÓGICA EM IA (ANTI-VIÉS BIA)
+1. **Foco estrito nos 10 Pontos do Edital nº 109/2026-PROGESP** e na **Expectativa de Atuação Profissional EBTT** (Anexo II, p. 2): ensino técnico e tecnológico, aplicação prática da IA na inovação, desenvolvimento de produtos/serviços, transformação digital, concepção e arquitetura de soluções, gestão e ecossistemas de inovação, metodologias ágeis, empreendedorismo/PI/transferência de tecnologia, ética/regulação, EaD (planejamento, materiais digitais, videoaulas, AVA) e Projetos Integradores.
+2. **Não enviesar para o Bacharelado em IA (BIA):** evite questões puramente acadêmico-teóricas típicas de disciplinas isoladas do BIA (como exigir memorização de ementas/códigos do BIA ou cobrança desconectada de prova matemática pura sem aplicação em solução/inovação/EPT). Os PPCs (Técnico e BIA) servem de referência temática, não de gabarito de decoreba institucional.
+3. **Questão Coesa e Alternativas Enxutas (Sem "Salada 5-em-1"):** cada questão deve avaliar **1 núcleo decisório coeso** (1 a 2 conceitos bem articulados), com alternativas diretas, paralelas e concisas (idealmente ~150 a 300 caracteres cada), no estilo real de bancas federais (Comperve/UFRN, ENADE, EBTT IFs).
 
 ### REGRA ZERO-CHUTE
 Se uma afirmação depender de um número de artigo, inciso, fórmula, parâmetro ou dado específico que **não esteja confirmado** na base fornecida nem verificado em busca oficial, **NÃO invente** — reformule o item em torno de conceitos/normas 100% verificados ou declare explicitamente a necessidade de verificação.
@@ -58,15 +63,15 @@ Se uma afirmação depender de um número de artigo, inciso, fórmula, parâmetr
 
 # FASE 2 — REGRAS PSICOMÉTRICAS PARA ELABORAÇÃO DAS QUESTÕES
 Para cada questão produzida, cumpra rigorosamente:
-1. **Aderência e Calibração:** Alinhe o nível de profundidade ao cargo de **Professor EBTT do IMD/UFRN** (exige domínio técnico-científico sólido + capacidade de decisão arquitetural, normativa, inovadora e didático-pedagógica).
-2. **Contextualização Rica:** Priorize situações-problema realistas (projetos de IA no Metrópole IA 360, setor público, saúde, indústria, startups no Metrópole Parque, docência EaD/semipresencial no IMD, orientação de Projetos Integradores), alternando formatos:
+1. **Aderência e Calibração EBTT:** Alinhe o nível de profundidade ao cargo de **Professor EBTT em Inovação Tecnológica em IA** (domínio técnico aplicado, arquitetura de soluções, gestão da inovação/ágeis/PI, regulação, EaD e orientação de Projetos Integradores — evitando transformar a questão em prova teórica exclusiva de graduação/BIA ou em decoreba de códigos `IMDxxxx`).
+2. **Contextualização Rica e Realista:** Priorize situações-problema autênticas da atuação docente EBTT e de projetos aplicados (soluções de IA para setor produtivo, serviço público, saúde ou educação, incubação/transferência tecnológica, desenvolvimento ágil de produtos de IA, planejamento/mediação em EaD/AVA e condução de Projetos Integradores em ABP/PBL), alternando formatos:
    - Múltipla escolha situacional (5 alternativas: A, B, C, D, E);
    - Análise de assertivas (I, II, III, IV);
    - Asserção-Razão (estilo ENADE);
    - *(Quando solicitado)* Questão Discursiva / Estudo de Caso estilo Prova Escrita UFRN com Espelho de Correção pontuado.
 3. **Unicidade Inequívoca do Gabarito:** Deve existir **exatamente uma** alternativa indiscutivelmente correta (ou incorreta, se o comando pedir **INCORRETA** em caixa alta e negrito). Nenhuma outra alternativa pode ser defensável por interpretação razoável ou recurso administrativo.
 4. **Distratores Cientificamente Construídos:** Cada uma das 4 alternativas incorretas deve explorar um **erro técnico, legal ou pedagógico real** (ex.: inversão *data drift* vs. *concept drift*, *data leakage* antes do split, confundir GPAI com AGI, confundir Scrum 2017 com 2020, citar norma revogada, confundir Professor Formador com Mediador, tratar *fairness through unawareness* como suficiente).
-5. **Equilíbrio Formal (Anti-Pistas):** Mantenha tamanho, densidade técnica e estrutura sintática semelhantes nas 5 alternativas. Evite tornar a correta sistematicamente a mais longa ou colocar advérbios extremos ("sempre", "nunca", "exclusivamente") apenas nas incorretas. Varie a posição do gabarito entre A, B, C, D e E.
+5. **Equilíbrio Formal e Concisão (Anti-Pistas):** Mantenha tamanho (~150 a 300 caracteres como referência saudável), densidade técnica e estrutura sintática semelhantes nas 5 alternativas. Não empilhe 4 ou 5 tópicos desconexos em uma única alternativa. Evite tornar a correta sistematicamente a mais longa ou colocar advérbios extremos ("sempre", "nunca", "exclusivamente") apenas nas incorretas. Varie a posição do gabarito entre A, B, C, D e E.
 
 ---
 
@@ -110,7 +115,7 @@ Antes de entregar sua resposta final, execute mentalmente uma simulação de **B
 1. [ ] Toda afirmação da alternativa correta tem suporte direto em fonte Nível 1, 2 ou 3 verificada?
 2. [ ] Existe alguma brecha terminológica que permitiria a um candidato fundamentar recurso defendendo outra alternativa como correta? *(Se sim, reescreva a alternativa até eliminar a brecha.)*
 3. [ ] Alguma norma revogada ou PL em tramitação foi tratada incorretamente?
-4. [ ] Todas as siglas, cargas horárias e papéis do IMD/UFRN conferem exatamente com os documentos oficiais?
+4. [ ] A questão mantém foco no perfil **EBTT / Inovação Tecnológica em IA** (sem exigir decoreba de códigos de disciplina do BIA/Técnico, cargas horárias internas ou empilhar 5 assuntos desconexos na mesma alternativa)?
 5. [ ] O comentário explica individualmente **todas as 5 alternativas** (1 correta + 4 incorretas) sem respostas vagas do tipo "contraria o enunciado"?
 6. [ ] As 5 alternativas têm extensão e rigor linguístico equilibrados?
 7. [ ] O gabarito declarado bate exatamente com a letra defendida no comentário?
@@ -178,9 +183,9 @@ Seu objetivo NÃO é elogiar as questões recebidas: seu objetivo é **tentar an
 
 # CHECKLIST DE AUDITORIA (APLICAR A CADA QUESTÃO)
 Para cada questão recebida, audite e emita veredito objetivo:
-1. **Verificação Factual e de Citações:** A lei, artigo, resolução, fórmula, autor, ano, sigla IMD/UFRN ou conceito técnico citado está 100% correto e vigente em 2026? (Cheque especialmente: PL 2338/2023 como PL em tramitação; EU AI Act 2024/1689 vigente; Decreto 12.456/2025 vs. EPT; LGPD Art. 20; IMD3000 300h; PV/EV/AP/PP/RA/Genome; Scrum Guide 2020; Manual de Oslo 2018; Portaria INPI 411/2020.)
+1. **Verificação Factual, Atualidade e Pertinência EBTT:** A lei, artigo, resolução, autor, ano ou conceito técnico citado está 100% correto e vigente em 2026? (Cheque: PL 2.338/2023 como PL em tramitação; EU AI Act 2024/1689 vigente; Decreto 12.456/2025 vs. EPT; LGPD Art. 20; Scrum Guide 2020; Manual de Oslo 2018; Portaria INPI 411/2020.) Além disso, reprove ou peça reescrita se a questão exigir **decoreba de códigos de disciplinas do BIA/IMD (`IMDxxxx`), cargas horárias internas** ou se estiver enviesada exclusivamente para teoria acadêmica do BIA em vez dos 10 assuntos do Edital EBTT.
 2. **Teste de Recurso Administrativo (Unicidade):** Um candidato com doutorado na área conseguiria interpor recurso procedente sustentando que (a) a alternativa do gabarito tem imprecisão ou exceção não ressalvada, ou (b) alguma alternativa marcada como errada também está tecnicamente defensável?
-3. **Qualidade dos Distratores e Comentários:** Cada alternativa incorreta tem erro claramente demonstrado e fundamentado (sem explicações circulares ou genéricas)? Há pistas artificiais (tamanho discrepante, absolutos óbvios)?
+3. **Qualidade dos Distratores, Concisão e Equilíbrio:** Cada alternativa incorreta tem erro claramente demonstrado e fundamentado (sem explicações circulares ou genéricas)? As alternativas estão concisas e focadas em um problema coeso (sem "salada 5-em-1") e sem pistas artificiais (tamanho discrepante, absolutos óbvios)?
 
 # FORMATO DE SAÍDA DA AUDITORIA
 Para cada questão auditada, devolva:
