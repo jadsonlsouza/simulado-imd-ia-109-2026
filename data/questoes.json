@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "titulo": "Simulado IMD/UFRN — Edital nº 109/2026-PROGESP",
+    "carreira": "Magistério EBTT — Inovação Tecnológica em Inteligência Artificial",
+    "versao": "1.0.0",
+    "ultima_atualizacao": "2026-12-21"
+  },
+  "questoes": [
+    {
+      "id": "Q001",
+      "numero": 1,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 4,
+      "ponto_titulo": "Concepção, arquitetura e desenvolvimento de soluções baseadas em Inteligência Artificial",
+      "subassuntos": [
+        "4.3",
+        "4.4",
+        "4.6"
+      ],
+      "transversal": "T1",
+      "prioridade": "Crítica",
+      "ipp": 95,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Vaswani et al. (2017)",
+        "Devlin et al. (2019)",
+        "Lewis et al. (2020)",
+        "Hu et al. (2022)",
+        "Huyen (2025)",
+        "PPC Técnico IMD1103/IMD1105"
+      ],
+      "enunciado": "No âmbito das disciplinas IMD1103 (Processamento de Linguagem Natural) e IMD1105 (IA Generativa) do IMD/UFRN, uma equipe projeta uma solução institucional com dois requisitos simultâneos: (i) classificar automaticamente, em categorias predefinidas e com baixa latência, solicitações acadêmicas recebidas via protocolo; e (ii) responder a dúvidas sobre resoluções vigentes da UFRN, que sofrem atualizações frequentes e exigem citação verificável dos artigos consultados. Considerando as arquiteturas baseadas em Transformers e as estratégias de adaptação de modelos de linguagem, qual decisão arquitetural atende com maior rigor técnico aos dois requisitos?",
+      "alternativas": {
+        "A": "Empregar exclusivamente uma arquitetura decodificadora (decoder-only) em ambas as frentes, explorando sua atenção bidirecional irrestrita em toda a sequência e a complexidade linear O(n) da autoatenção padrão para injetar integralmente todas as resoluções vigentes da UFRN no prompt de entrada sem perda de desempenho ou sobrecarga computacional.",
+        "B": "Realizar ajuste fino completo (full fine-tuning) de um LLM gerador a cada nova resolução publicada pela UFRN, dispensando qualquer mecanismo externo de recuperação documental, uma vez que a memória paramétrica atualizada garante citações literais exatas, rastreabilidade normativa e eliminação integral do risco de alucinações factuais.",
+        "C": "Adotar modelo encoder-only (como BERT) na classificação discriminativa de solicitações e arquitetura RAG (recuperação vetorial acoplada a LLM decoder-only) no assistente normativo para atualização dinâmica e citação rastreável, reservando LoRA a estilo ou formato sem adicionar latência após fusão dos pesos.",
+        "D": "Descartar o uso de LoRA por inserir camadas adaptadoras sequenciais que dobram os parâmetros treináveis e impõem latência permanente em produção, priorizando engenharia de prompt com inserção integral das resoluções no contexto com base na complexidade log-linear O(n log n) do mecanismo padrão de autoatenção.",
+        "E": "Utilizar arquitetura apenas codificadora (encoder-only, como BERT) para geração autorregressiva aberta das respostas normativas graças ao mascaramento causal unidirecional, definindo o RAG como técnica puramente paramétrica que recalcula e grava novos pesos na camada de saída do modelo a cada consulta recebida."
+      },
+      "gabarito": "C",
+      "comentario": {
+        "correta": "A alternativa C está correta. Modelos encoder-only (como BERT — Devlin et al., 2019) empregam autoatenção bidirecional e destacam-se em tarefas discriminativas de compreensão e classificação com menor custo computacional. Para respostas sobre normativas dinâmicas com citação verificável de fontes, a arquitetura Retrieval-Augmented Generation — RAG (Lewis et al., 2020) combina a memória paramétrica do LLM decoder-only à memória não paramétrica de um índice vetorial externo, reduzindo alucinações e permitindo atualização imediata sem retreinar o modelo. Além disso, conforme Hu et al. (2022), a técnica PEFT/LoRA congela os pesos-base e treina matrizes de posto baixo que podem ser fundidas aos pesos originais na implantação, reservando o ajuste LoRA a estilo ou formato sem acrescentar latência na inferência (Huyen, 2025; PPC Técnico IMD1103/IMD1105).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inversão Arquitetural e Erro de Complexidade",
+            "explicacao": "Modelos decoder-only (família GPT) utilizam atenção causal/mascarada unidirecional, e não bidirecional irrestrita (característica de arquiteturas encoder-only como BERT). Ademais, o mecanismo padrão de autoatenção em Transformers (Vaswani et al., 2017) possui complexidade quadrática O(n²) em memória e computação em relação ao comprimento n da sequência, e não linear O(n)."
+          },
+          "B": {
+            "tipo_erro": "Falha Arquitetural (Fine-Tuning vs. RAG)",
+            "explicacao": "O ajuste fino completo para incorporar fatos em constante mudança é caro, lento e não garante citação literal auditável nem elimina alucinações; conforme Lewis et al. (2020) e Huyen (2025), conhecimento dinâmico, proprietário e rastreável deve ser tratado por recuperação externa (RAG), e não por regravação contínua da memória paramétrica."
+          },
+          "D": {
+            "tipo_erro": "Erro Conceitual sobre LoRA e Autoatenção",
+            "explicacao": "O método LoRA (Hu et al., 2022) reduz drasticamente o número de parâmetros treináveis por decomposição de posto baixo (em vez de dobrá-los) e permite fundir as matrizes aos pesos originais, evitando sobrecarga permanente de latência na inferência. Também é falso que a autoatenção padrão escale em O(n log n); sua complexidade é O(n²)."
+          },
+          "E": {
+            "tipo_erro": "Inversão de Paradigmas (BERT vs. GPT e RAG)",
+            "explicacao": "O BERT (Devlin et al., 2019) é um codificador bidirecional pré-treinado por Masked Language Modeling, inadequado para geração autorregressiva causal unidirecional. Além disso, o RAG acopla um índice externo não paramétrico à geração sem atualizar ou gravar pesos do modelo a cada consulta."
+          }
+        }
+      },
+      "fato_ancora": "A autoatenção padrão do Transformer é O(n²); encoders (BERT) lideram compreensão/classificação bidirecional, decoders (GPT) lideram geração autorregressiva, RAG resolve conhecimento dinâmico e auditável, e LoRA adapta estilo/domínio sem acrescentar latência após fusão dos pesos."
+    },
+    {
+      "id": "Q002",
+      "numero": 2,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 4,
+      "ponto_titulo": "Concepção, arquitetura e desenvolvimento de soluções baseadas em Inteligência Artificial",
+      "subassuntos": [
+        "4.1",
+        "4.11",
+        "2.5"
+      ],
+      "transversal": "T6",
+      "prioridade": "Crítica",
+      "ipp": 95,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Faceli et al. (2020/2021)",
+        "Géron (2021)",
+        "James et al. (2023)",
+        "Huyen (2024)",
+        "PPC Técnico IMD1100"
+      ],
+      "enunciado": "Em atividade prática de IMD1100 (Aprendizado de Máquina) aplicada à detecção de fraudes financeiras — base em que apenas 0,8% das transações pertencem à classe positiva —, um discente treinou árvores de decisão sem restrição de profundidade e reportou 99,4% de acurácia no conjunto de teste. Entretanto, o modelo falhou severamente em identificar fraudes reais quando avaliado em dados novos. Na revisão do código, verificou-se que o discente ajustou o StandardScaler e aplicou sobreamostragem sintética (SMOTE) sobre todo o conjunto de dados antes de realizar a divisão entre treino e teste. Sob os fundamentos de validação experimental, regularização e avaliação de modelos, a correção metodológica adequada consiste em:",
+      "alternativas": {
+        "A": "Executar antes a partição estratificada em treino e teste (ou validação cruzada estratificada), ajustando normalizadores e SMOTE apenas no treino de cada fold para evitar data leakage; conter o overfitting de alta variância podando as árvores (ou usando L1 esparsa e L2 suave em modelos lineares); e avaliar por Precisão, Revocação, F1-Score e PR-AUC.",
+        "B": "Manter o ajuste prévio do StandardScaler em toda a base antes do split para assegurar invariância estatística entre partições, substituir a acurácia exclusivamente pela curva ROC-AUC como métrica suficiente sob desbalanceamento severo e ampliar a profundidade máxima das árvores de decisão como estratégia para reduzir a variância do estimador e estabilizar a fronteira de decisão.",
+        "C": "Diagnosticar o comportamento das árvores profundas como alto viés (underfitting), substituindo-as por modelo linear com regularização L2 (Ridge) para zerar exatamente os atributos irrelevantes e L1 (Lasso) para encolhimento proporcional sem esparsidade, mantendo o SMOTE aplicado globalmente antes da validação cruzada para equilibrar os folds.",
+        "D": "Preservar a acurácia global como métrica decisória primária por traduzir diretamente o custo assimétrico dos falsos negativos no negócio, ajustando o StandardScaler apenas no conjunto de teste independente e aplicando SMOTE tanto no treino quanto no teste para igualar as proporções das classes durante a avaliação final em produção simulada.",
+        "E": "Suprimir o conjunto de teste independente e selecionar hiperparâmetros exclusivamente pelo erro empírico de treinamento após filtragem global de variáveis em todo o dataset, utilizando regularização L1 para reduzir o alto viés do modelo linear e substituindo Precisão e Revocação pelo erro quadrático médio na classificação binária."
+      },
+      "gabarito": "A",
+      "comentario": {
+        "correta": "A alternativa A está correta. Conforme Faceli et al. (2020/2021), Géron (2021) e Huyen (2024), pré-processadores estatísticos (como StandardScaler) e técnicas de reamostragem (como SMOTE) devem ser ajustados exclusivamente nos dados de treino (ou dentro de cada fold da validação cruzada estratificada), evitando vazamento de dados (data leakage) que infla artificialmente o desempenho no teste. Árvores sem limite de profundidade apresentam alta variância (overfitting), corrigida por poda ou limitação de profundidade; em modelos lineares, L1 (Lasso) induz esparsidade zerando coeficientes, enquanto L2 (Ridge) encolhe pesos suavemente (James et al., 2023). Por fim, sob 0,8% de classe positiva, a acurácia é enganosa, exigindo Precisão, Revocação, F1-Score e PR-AUC.",
+        "incorretas": {
+          "B": {
+            "tipo_erro": "Vazamento de Dados e Erro no Trade-off Viés–Variância",
+            "explicacao": "Ajustar StandardScaler antes do split causa data leakage ao vazar média e desvio do conjunto de teste para o treino. Além disso, sob desbalanceamento severo, a curva PR-AUC é mais informativa que a ROC-AUC (que pode permanecer artificialmente alta pelo excesso de verdadeiros negativos), e aumentar a profundidade de árvores eleva — e não reduz — a variância."
+          },
+          "C": {
+            "tipo_erro": "Inversão Viés–Variância e Inversão L1 vs. L2",
+            "explicacao": "Árvores muito profundas sofrem de alta variância (overfitting), não de alto viés (underfitting). A alternativa também inverte os efeitos das regularizações (quem zera coeficientes promovendo seleção de variáveis é L1/Lasso, e não L2/Ridge) e propõe SMOTE global antes da validação cruzada, contaminando os folds de validação."
+          },
+          "D": {
+            "tipo_erro": "Métrica Inadequada e Contaminação do Conjunto de Teste",
+            "explicacao": "Em bases com 99,2% de negativos, um classificador trivial atinge mais de 99% de acurácia sem detectar fraudes, tornando a acurácia imprópria. Ajustar o scaler no teste viola o isolamento da avaliação e aplicar SMOTE ao conjunto de teste altera artificialmente a distribuição real, invalidando a estimativa de produção."
+          },
+          "E": {
+            "tipo_erro": "Violação do Protocolo Experimental e Erro de Métricas",
+            "explicacao": "Eliminar o teste independente e selecionar atributos no dataset completo produzem sobreajuste severo e data leakage. Ademais, a regularização L1 restringe a complexidade (reduzindo variância e podendo aumentar o viés), e o erro quadrático médio não substitui métricas baseadas em matriz de confusão (Precisão/Revocação) na decisão de fraude."
+          }
+        }
+      },
+      "fato_ancora": "Normalização, seleção de atributos e reamostragem (SMOTE) ajustam-se apenas no treino de cada fold para impedir data leakage; L1 gera esparsidade, L2 encolhe coeficientes suavemente, e classes desbalanceadas exigem Precisão, Recall, F1 e PR-AUC em vez de acurácia."
+    },
+    {
+      "id": "Q003",
+      "numero": 3,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 10,
+      "ponto_titulo": "Projetos integradores em Inteligência Artificial",
+      "subassuntos": [
+        "10.1",
+        "10.3",
+        "10.6",
+        "10.7"
+      ],
+      "transversal": "T3",
+      "prioridade": "Crítica",
+      "ipp": 94,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "PPC BIA (2024 — Seções 7.3.2, 7.3.6, 7.4.2.3 e 9.1)",
+        "PPC Técnico em IA (2026 — Seção 7.5)",
+        "Projeto Metrópole IA 360",
+        "Resolução CNE/CES nº 7/2018",
+        "Resolução nº 006/2022-CONSEPE/UFRN",
+        "Bender (2014)"
+      ],
+      "enunciado": "Um docente EBTT recém-empossado no IMD/UFRN assumirá a coordenação de Projetos Integradores vinculados ao Metrópole IA 360 e às ações extensionistas dos cursos do Instituto. Ao estruturar o plano de trabalho para os níveis técnico e de graduação em conformidade com os PPCs oficiais vigentes, as normativas de extensão e os fundamentos da Aprendizagem Baseada em Projetos (ABP/PBL), qual diretriz é institucional e pedagogicamente correta?",
+      "alternativas": {
+        "A": "No Bacharelado em Inteligência Artificial (BIA), o componente IMD3000 (Projeto Integrador, de 160 horas) atua como optativa complementar ao Trabalho de Conclusão de Curso (TCC) monográfico obrigatório, enquanto no Técnico em IA o Módulo Integrador totaliza 300 horas em atividades remotas com dispensa de apresentação final em banca avaliadora.",
+        "B": "A curricularização da extensão prevista na Resolução CNE/CES nº 7/2018 e na Resolução nº 006/2022-CONSEPE cumpre-se integralmente por meio de experimentos laboratoriais internos no NPAD com bases sintéticas, sem interação dialógica com a comunidade externa, desde que o componente perfaça ao menos 5% da carga horária total do curso.",
+        "C": "Segundo Bender (2014), a Aprendizagem Baseada em Projetos equivale à resolução individual de listas de exercícios algorítmicos ao final de cada disciplina isolada, devendo o docente atribuir nota única indistinta à equipe com base exclusivamente na acurácia alcançada pelo modelo final no conjunto de teste reservado.",
+        "D": "Na arquitetura do Metrópole IA 360, os projetos integradores correspondem a 90 horas na trilha TecnoIA e a 200 horas na trilha AvançaIA, estruturando-se a extensão curricularizada como prestação de serviço assistencialista unilateral à sociedade em substituição integral às disciplinas obrigatórias da formação básica.",
+        "E": "No BIA, IMD3000 (300h) substitui o TCC obrigatório e articula-se à extensão mínima de 10% (IMD3201–3204, 330h; Res. CNE/CES nº 7/2018 e Res. nº 006/2022-CONSEPE); no Técnico em IA, o Módulo Integrador soma 160h (e 200h na trilha TecnoIA), com ABP (Bender, 2014) entregando artefato e rubricas de processo, produto, autoavaliação, pares e defesa individual."
+      },
+      "gabarito": "E",
+      "comentario": {
+        "correta": "A alternativa E está correta. Nos termos do PPC do BIA (Seções 7.3.6 e 7.4.2.3), IMD3000 (Projeto Integrador) é componente obrigatório de 300 horas que substitui o TCC tradicional, articulado à curricularização da extensão de no mínimo 10% da carga horária total prevista na Resolução CNE/CES nº 7/2018 e na Resolução nº 006/2022-CONSEPE (IMD3201–IMD3204, totalizando 330 horas nas 3.200 horas do curso). No PPC Técnico em IA (Seção 7.5), o Módulo Integrador possui 160 horas (com TCC/banca e ações como IMD1107/IMD1108 — 120 horas), e no Metrópole IA 360 a trilha TecnoIA prevê Projeto Integrador de 200 horas. Pedagogicamente, Bender (2014) fundamenta a ABP na construção colaborativa de um artefato para problema real, e o PPC do BIA (Seção 9.1) exige múltiplos instrumentos avaliativos com rubricas para aferir processo, produto e contribuição individual.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inversão de Cargas Horárias e Regra do TCC",
+            "explicacao": "A alternativa inverte as cargas horárias e erra o papel de IMD3000: no BIA, IMD3000 tem 300 horas, é obrigatório e substitui o TCC tradicional (não é optativa complementar); no Técnico em IA, o Módulo Integrador tem 160 horas e inclui apresentação em banca."
+          },
+          "B": {
+            "tipo_erro": "Descumprimento Normativo da Extensão",
+            "explicacao": "A Resolução CNE/CES nº 7/2018 e a Resolução nº 006/2022-CONSEPE exigem o mínimo de 10% (e não 5%) da carga horária total em extensão, além de interação dialógica com a comunidade externa e protagonismo discente — requisitos ausentes em experimentos internos isolados no NPAD."
+          },
+          "C": {
+            "tipo_erro": "Descaracterização da ABP e Falha Avaliativa",
+            "explicacao": "Para Bender (2014), a ABP exige questão motriz autêntica, investigação interdisciplinar e criação de artefato público, não listas isoladas de exercícios. Além disso, avaliar apenas pela acurácia com nota única indistinta mascara carona (free-riding) e ignora competências processuais e éticas."
+          },
+          "D": {
+            "tipo_erro": "Inversão de Trilhas e Conceito de Extensão",
+            "explicacao": "No Projeto Metrópole IA 360, o Projeto Integrador possui 200 horas na trilha TecnoIA e 90 horas na trilha AvançaIA (e não o inverso). Ademais, a extensão universitária baseia-se em interação dialógica e indissociabilidade ensino–pesquisa–extensão, rejeitando o assistencialismo unilateral."
+          }
+        }
+      },
+      "fato_ancora": "No BIA, IMD3000 (300h) substitui o TCC obrigatório e soma-se a 330h de extensão (>=10%, com interação dialógica externa); no Técnico, o Módulo Integrador tem 160h (TecnoIA 200h), avaliado via ABP por rubricas de processo, produto e contribuição individual."
+    },
+    {
+      "id": "Q004",
+      "numero": 4,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 1,
+      "ponto_titulo": "Inteligência Artificial aplicada à inovação tecnológica",
+      "subassuntos": [
+        "1.1",
+        "1.2",
+        "1.7"
+      ],
+      "transversal": "T1",
+      "prioridade": "Crítica",
+      "ipp": 93,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Análise de Assertivas",
+      "fontes_ancora": [
+        "Russell & Norvig (2022)",
+        "Foster (2023)",
+        "Faceli et al. (2020/2021)",
+        "Zha et al. (2025)",
+        "Huyen (2024)",
+        "PPC BIA IMD3011",
+        "PPC Técnico IMD1096/IMD1105",
+        "Projeto Metrópole IA 360"
+      ],
+      "enunciado": "Durante a preparação de materiais para a trilha TecnoIA e para o componente IMD3011 (Datacentric AI) no programa Metrópole IA 360 do IMD/UFRN — iniciativa que articula sete trilhas formativas, infraestrutura do NPAD e o núcleo nIACD —, um docente analisou quatro proposições conceituais:\n\nI. Grandes Modelos de Linguagem (LLMs) e sistemas multimodais em produção, embora enquadrados como sistemas de IA de Propósito Geral (GPAI) pela versatilidade de tarefas, permanecem tecnicamente classificados como IA Estreita/Restrita (ANI), não constituindo IA Geral (AGI).\nII. Do ponto de vista probabilístico, modelos discriminativos aprendem a fronteira de decisão ou distribuição condicional P(Y|X), enquanto modelos generativos modelam a distribuição conjunta P(X,Y) ou a distribuição dos dados P(X) para sintetizar novas instâncias.\nIII. A abordagem Data-Centric AI (Zha et al., 2025) consiste em manter conjuntos de dados brutos sem intervenção de rotulagem enquanto se iteram arquiteturas de redes profundas no NPAD, priorizando o aumento irrestrito do volume de Big Data acima da consistência dos rótulos.\nIV. No ecossistema do Metrópole IA 360, as atribuições do docente EBTT restringem-se à exposição teórica em sala no curso técnico, desvinculadas da articulação entre pesquisa aplicada, extensão e transferência para o Metrópole Parque.\n\nÉ correto o que se afirma em:",
+      "alternativas": {
+        "A": "I e III, apenas.",
+        "B": "I e II, apenas.",
+        "C": "II e IV, apenas.",
+        "D": "I, II e III, apenas.",
+        "E": "II, III e IV, apenas."
+      },
+      "gabarito": "B",
+      "comentario": {
+        "correta": "A alternativa B está correta porque apenas as proposições I e II são verdadeiras. A proposição I reflete a taxonomia consolidada em Russell & Norvig (2022) e nos PPCs do IMD (IMD1096/IMD1105): modelos fundacionais contemporâneos atuam como GPAI em múltiplas tarefas, mas permanecem no paradigma de IA Restrita/Estreita (ANI), sem alcançar autonomia cognitiva plena de AGI. A proposição II expressa com rigor matemático a distinção clássica entre aprendizado discriminativo P(Y|X) e modelagem generativa P(X,Y) ou P(X) (Foster, 2023; Faceli et al., 2020/2021).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inclusão de Proposição Falsa (III)",
+            "explicacao": "A proposição III é falsa porque descreve a abordagem Model-Centric (manter dados fixos e iterar arquiteturas) somada ao equívoco de equiparar Data-Centric AI a volume bruto de Big Data. Segundo Zha et al. (2025) e Huyen (2024), Data-Centric AI (IMD3011) foca na melhoria sistemática da qualidade, representatividade e consistência de rotulagem dos dados."
+          },
+          "C": {
+            "tipo_erro": "Omissão de I e Inclusão de Proposição Falsa (IV)",
+            "explicacao": "Além de omitir a proposição verdadeira I, inclui a proposição IV, que é falsa: tanto o Anexo II do Edital nº 109/2026 quanto o Projeto Metrópole IA 360 exigem atuação transversal do docente EBTT nas trilhas formativas, projetos integradores, P&D aplicada e parcerias com setor produtivo e Metrópole Parque."
+          },
+          "D": {
+            "tipo_erro": "Inclusão de Proposição Falsa (III)",
+            "explicacao": "Embora reconheça corretamente I e II, incorpora erroneamente a proposição III, que inverte o paradigma Data-Centric AI de Zha et al. (2025) ao desprezar a curadoria e a consistência dos rótulos."
+          },
+          "E": {
+            "tipo_erro": "Omissão de I e Inclusão das Falsas (III e IV)",
+            "explicacao": "Omite a proposição verdadeira I e valida simultaneamente as proposições falsas III (inversão de Data-Centric AI) e IV (restrição artificial do perfil EBTT no IMD)."
+          }
+        }
+      },
+      "fato_ancora": "LLMs atuais são GPAI dentro do paradigma ANI (não AGI); modelos discriminativos estimam P(Y|X) enquanto generativos modelam P(X,Y) ou P(X); e Data-Centric AI (IMD3011 / Zha et al., 2025) prioriza qualidade e consistência de dados sobre volume bruto ou troca incessante de arquiteturas."
+    },
+    {
+      "id": "Q005",
+      "numero": 5,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 2,
+      "ponto_titulo": "Desenvolvimento de produtos e serviços baseados em Inteligência Artificial",
+      "subassuntos": [
+        "2.2",
+        "2.5",
+        "2.8"
+      ],
+      "transversal": "T2",
+      "prioridade": "Crítica",
+      "ipp": 91,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2024)",
+        "Huyen (2025)",
+        "Sculley et al. (2015)",
+        "NIST AI 600-1 (2024)",
+        "PPC BIA IMD3005",
+        "PPC Técnico IMD1100"
+      ],
+      "enunciado": "Uma startup incubada na Inova Metrópole opera em produção um produto financeiro composto por um modelo preditivo de risco de crédito e por um assistente conversacional baseado em RAG sobre documentos anexados pelos usuários. Após seis meses, registram-se dois incidentes: (1) o modelo de risco degrada abruptamente porque mudanças econômicas alteraram o padrão de inadimplência de clientes cuja distribuição demográfica e de renda permaneceu estável; e (2) um arquivo PDF submetido por usuário contém instruções ocultas que induzem o assistente RAG a vazar dados confidenciais de contexto interno. À luz de MLOps (IMD3005; Huyen, 2024), dívida técnica (Sculley et al., 2015) e segurança em IA generativa (NIST AI 600-1), a análise técnica correta é:",
+      "alternativas": {
+        "A": "O incidente (1) exemplifica Data Drift (covariate shift), pois apenas a distribuição marginal das entradas P(X) sofreu alteração ao longo do tempo, devendo o modelo candidato corretivo ser implantado em Shadow Deployment para mensurar diretamente a reação comportamental dos clientes às novas decisões de crédito exibidas na interface do aplicativo antes de qualquer ajuste.",
+        "B": "O incidente (2) configura envenenamento de dados (data poisoning) ocorrido na etapa de pré-treinamento do modelo base, integralmente bloqueável por firewalls tradicionais de SQL Injection, bastando para o incidente (1) um fluxo de MLOps limitado ao empacotamento em contêiner Docker com CI/CD de código, sem versionamento de datasets ou Continuous Training.",
+        "C": "Segundo Sculley et al. (2015), o código dos algoritmos de aprendizado de máquina responde pela maior fração de linhas e complexidade isolada do sistema produtivo, permitindo corrigir o incidente (1) via retreinamento periódico cego sem novos rótulos e validando-o por Canary Release com espelhamento oculto de 100% do tráfego sem expor saídas ao usuário.",
+        "D": "O incidente (1) é Concept Drift (mudança em P(Y|X)), exigindo novos rótulos, versionamento de código/dados/modelos e Continuous Training ante a dívida técnica (Sculley et al., 2015), validados em Shadow Deployment antes de Canary ou Teste A/B; o (2) é prompt injection indireto via RAG, requerendo isolamento, sanitização e guardrails (NIST AI 600-1).",
+        "E": "O incidente (1) decorre do princípio CACE (Change Anything Changes Everything), fenômeno exclusivo de sistemas de software determinísticos tradicionais que dispensa testes A/B causais após Shadow Deployment, enquanto o incidente (2) representa ataque de evasão adversarial em imagens contornável pela exclusão de chaves estrangeiras no banco relacional."
+      },
+      "gabarito": "D",
+      "comentario": {
+        "correta": "A alternativa D está correta. Como define Huyen (2024) em IMD1100/IMD3005, quando a distribuição das entradas P(X) permanece estável mas muda a relação entre entradas e rótulos P(Y|X), ocorre Concept Drift, que não se resolve sem rótulos atualizados e exige pipelines MLOps com versionamento de código, dados e modelos e Continuous Training (CT). Na implantação segura, Shadow Deployment testa o candidato em paralelo sem exibir resultados ao usuário (zero risco operacional), antecedendo Canary Release (exposição gradual controlada) ou Testes A/B (medição causal de negócio). No incidente (2), instruções maliciosas embutidas em documento externo recuperado pelo RAG configuram prompt injection indireto, requerendo controles específicos previstos no NIST AI 600-1 (Huyen, 2025), em contexto agravado pela dívida técnica oculta e acoplamento de pipelines analisados por Sculley et al. (2015).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inversão Concept Drift vs. Data Drift e Erro de Shadow Deployment",
+            "explicacao": "A mudança descrita em (1) ocorreu na relação condicional P(Y|X), caracterizando Concept Drift — e não Data Drift (mudança em P(X)). Além disso, em Shadow Deployment as predições não são exibidas ao usuário final, tornando impossível medir reação comportamental do cliente na interface (papel de Canary ou Teste A/B)."
+          },
+          "B": {
+            "tipo_erro": "Erro de Segurança e Reducionismo de MLOps",
+            "explicacao": "Instruções ocultas em documento recuperado em tempo de inferência no RAG constituem prompt injection indireto, não data poisoning em pré-treinamento; firewalls tradicionais de SQL Injection não neutralizam ataques semânticos em linguagem natural. Ademais, MLOps distingue-se de DevOps justamente por versionar dados e modelos e incluir CT e monitoramento contínuo."
+          },
+          "C": {
+            "tipo_erro": "Inversão de Sculley et al. (2015) e Erro em Canary/Retreinamento",
+            "explicacao": "Sculley et al. (2015) demonstram exatamente o oposto: o código do algoritmo de ML é uma fração diminuta cercada por vasta infraestrutura (glue code, pipeline jungles, feedback loops). Retreinar às cegas sem rótulos atualizados não corrige Concept Drift, e o espelhamento oculto sem exposição é Shadow Deployment, não Canary Release."
+          },
+          "E": {
+            "tipo_erro": "Erro Conceitual sobre CACE e Ameaças Adversariais",
+            "explicacao": "O princípio CACE (Change Anything Changes Everything) foi formulado por Sculley et al. (2015) especificamente para evidenciar o entrelaçamento em sistemas de ML, não sendo exclusivo de software determinístico tradicional. Evasão adversarial em imagens também não explica o vazamento textual via PDF em RAG."
+          }
+        }
+      },
+      "fato_ancora": "Data Drift altera P(X), enquanto Concept Drift altera P(Y|X) e exige rótulos atualizados + CT; Shadow testa sem expor ao usuário, Canary expõe fração gradual e A/B mede impacto causal; e prompt injection indireto em RAG exige guardrails além de defesas clássicas de software."
+    },
+    {
+      "id": "Q006",
+      "numero": 6,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 3,
+      "ponto_titulo": "Transformação digital e aplicações da Inteligência Artificial",
+      "subassuntos": [
+        "3.1",
+        "3.2",
+        "3.7"
+      ],
+      "transversal": "T4",
+      "prioridade": "Crítica",
+      "ipp": 89,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Rogers (2017)",
+        "Westerman et al. (2014)",
+        "Lei nº 14.129/2021 (Governo Digital)",
+        "Bender et al. (2021)",
+        "PPC BIA IMD1309/IMD0337/SmartMetropolis",
+        "Projeto Metrópole IA 360"
+      ],
+      "enunciado": "No contexto de iniciativas de modernização administrativa conectadas ao projeto SmartMetropolis e à capacitação do Staff da UFRN no Metrópole IA 360, propõe-se executar a 'transformação digital' de um serviço público convertendo formulários impressos em arquivos PDF para protocolo eletrônico e implantando um modelo fundacional proprietário de altíssimo porte para responder automaticamente a 100% das demandas, com extinção imediata de todo atendimento presencial. À luz de Rogers (2017), da Lei nº 14.129/2021 (Lei do Governo Digital) e de Bender et al. (2021), essa proposta mostra-se tecnicamente inadequada porque:",
+      "alternativas": {
+        "A": "Confunde digitalização (digitization) com Transformação Digital — que segundo Rogers (2017) exige mudança estratégica nos domínios Clientes, Competição, Dados, Inovação e Valor —, viola a Lei nº 14.129/2021 ao excluir cidadãos sem acesso digital e ignora os custos ambientais e energéticos de modelos massivos (Bender et al., 2021) frente a alternativas proporcionais de Green AI.",
+        "B": "Atende integralmente aos cinco domínios estratégicos definidos por Rogers (2017) — Hardware, Software, Redes, Dados e Planos Quinquenais Rígidos —, pecando apenas pela ausência de bancos NoSQL, já que a inferência contínua em modelos fundacionais massivos é intrinsecamente neutra em carbono e possui consumo hídrico desprezível em datacenters.",
+        "C": "A Lei nº 14.129/2021 determina a eliminação obrigatória e imediata de qualquer atendimento humano presencial em favor de sistemas autônomos opacos visando máxima eficiência administrativa, de modo que a única falha do projeto reside no formato PDF em vez de planilhas digitais, pois converter registros analógicos em digitais já completa a Transformação Digital.",
+        "D": "Segundo Bender et al. (2021), os riscos ambientais e de emissão de carbono da IA restringem-se exclusivamente a soluções agrícolas e de monitoramento florestal, ao passo que iniciativas como o SmartMetropolis do IMD/UFRN vedam a interoperabilidade e os dados abertos previstos na Lei nº 14.129/2021 para preservar silos organizacionais fechados entre órgãos públicos.",
+        "E": "Tanto o componente IMD1309 (Transformação Digital) quanto a obra de Westerman et al. (2014) definem Transformação Digital como um projeto estritamente de infraestrutura e migração de servidores para nuvem em fluxo cascata, dispensando gestão da mudança organizacional e avaliação da pegada energética na fase de inferência em produção."
+      },
+      "gabarito": "A",
+      "comentario": {
+        "correta": "A alternativa A está correta. Rogers (2017) e Westerman et al. (2014) distinguem a mera digitalização de registros ou processos (digitization/digitalization) da Transformação Digital, que redefine estratégia, cultura, modelo operacional e proposta de valor em cinco domínios: Clientes, Competição, Dados, Inovação e Valor. No setor público, a Lei nº 14.129/2021 orienta o Governo Digital por eficiência, transparência, interoperabilidade, dados abertos e inclusão, impedindo que a automação suprima direitos ou exclua cidadãos sem acesso digital. Por fim, no eixo de sustentabilidade (IMD0337/IMD1101), Bender et al. (2021) alertam para o elevado custo energético e de carbono de modelos massivos, exigindo análise de duplo impacto frente a arquiteturas proporcionais e eficientes (Green AI vs. Red AI).",
+        "incorretas": {
+          "B": {
+            "tipo_erro": "Invenção de Domínios e Negação de Impacto Ambiental",
+            "explicacao": "Os cinco domínios de Rogers (2017) são Clientes, Competição, Dados, Inovação e Valor — e não 'Hardware, Software, Redes, Dados e Planos Quinquenais Rígidos'. Além disso, é falso que a inferência em grande escala de LLMs seja neutra em carbono ou tenha gasto hídrico desprezível (Bender et al., 2021)."
+          },
+          "C": {
+            "tipo_erro": "Inversão Normativa da Lei nº 14.129/2021 e Conceito de Digitalização",
+            "explicacao": "A Lei nº 14.129/2021 não autoriza sistemas opacos nem a supressão de atendimento a cidadãos sem acesso digital; pelo contrário, exige acessibilidade, transparência e inclusão. Converter formulários em PDF é digitization, não Transformação Digital."
+          },
+          "D": {
+            "tipo_erro": "Erro Conceitual sobre Red AI e SmartMetropolis",
+            "explicacao": "Bender et al. (2021) analisam o impacto ambiental, energético e social de grandes modelos de linguagem, e não aplicações agrícolas. Da mesma forma, o SmartMetropolis (PPC BIA Seção 2.1) e a Lei nº 14.129/2021 promovem interoperabilidade e dados abertos em cidades inteligentes, e não silos isolados."
+          },
+          "E": {
+            "tipo_erro": "Reducionismo Tecnológico da Transformação Digital",
+            "explicacao": "Westerman et al. (2014) e Rogers (2017) ressaltam que tecnologia isolada (migração para nuvem) sem capacidade de liderança e gestão da mudança cultural não gera transformação digital. Ignorar o consumo energético contínuo da inferência em produção também constitui falha crítica de sustentabilidade."
+          }
+        }
+      },
+      "fato_ancora": "Transformação Digital (Rogers, 2017: Clientes, Competição, Dados, Inovação, Valor) supera a mera digitalização de formulários; no setor público (Lei nº 14.129/2021), exige inclusão e transparência, conciliando eficiência com sustentabilidade (Green AI vs. Red AI em Bender et al., 2021)."
+    },
+    {
+      "id": "Q007",
+      "numero": 7,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 6,
+      "ponto_titulo": "Metodologias ágeis para desenvolvimento de projetos de inovação",
+      "subassuntos": [
+        "6.1",
+        "6.2",
+        "6.6"
+      ],
+      "transversal": "T2",
+      "prioridade": "Altíssima",
+      "ipp": 82,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Scrum Guide (Schwaber & Sutherland, 2020)",
+        "Studer et al. (2021 — CRISP-ML(Q))",
+        "Saltz et al. (Data-Driven Scrum)",
+        "Ries (2011 — Lean Startup)",
+        "Manifesto Ágil (2001)",
+        "Anderson (2010 — Kanban)",
+        "PPC BIA IMD1306"
+      ],
+      "enunciado": "Uma equipe da Residência em TI do IMD (AvançaIA) assume o desenvolvimento de um classificador inteligente de chamados para uma empresa do Metrópole Parque. Um gestor propõe aplicar literalmente o guia Scrum de 2017 — estruturando um Development Team segregado dentro da equipe e exigindo resposta às três perguntas obrigatórias na Daily Scrum — além de impor que, já na primeira Sprint de duas semanas, o time entregue uma rede neural profunda customizada em produção antes de explorar a qualidade dos dados disponíveis ou validar a utilidade do fluxo com usuários. Considerando o Scrum Guide (2020), abordagens ágeis para IA (CRISP-ML(Q) e Data-Driven Scrum) e o Lean Startup (Ries, 2011), a recomendação metodológica adequada é:",
+      "alternativas": {
+        "A": "Abandonar metodologias ágeis e adotar o modelo preditivo em Cascata para eliminar a incerteza estatística dos dados, considerando que o Manifesto Ágil (2001) proíbe a elaboração de documentação técnica, contratos formais e planejamento prévio em projetos experimentais de aprendizado de máquina voltados à inovação corporativa.",
+        "B": "Preservar no Scrum Guide (2020) o subtime Development Team auto-organizado e as três perguntas obrigatórias da Daily Scrum, combinando-os às regras do método Kanban que exigem papéis formais de Product Owner, Scrum Master e Sprints quinzenais fixas para eliminar o trabalho em progresso (WIP) da equipe de ciência de dados.",
+        "C": "Manter a meta de entregar a rede neural profunda customizada já na primeira Sprint porque, no Lean Startup, um Produto Mínimo Viável (MVP) de IA significa um modelo complexo entregue com baixa qualidade de engenharia para acelerar testes, restringindo o CRISP-ML(Q) à codificação sem garantia de qualidade nem monitoramento contínuo em produção.",
+        "D": "Substituir o Scrum pelo Data-Driven Scrum sob o argumento de que o Scrum Guide (2020) extinguiu o Product Backlog e adotou Sprints de duração indeterminada sem Product Goal, preservando a obrigatoriedade de treinar modelos proprietários pesados antes de qualquer protótipo Wizard of Oz ou baseline heurístico de validação inicial.",
+        "E": "Adotar o Scrum Guide (2020) — com accountabilities (PO, SM e Developers em um Scrum Team único e self-managing) e Product Goal —, integrando time-boxed spikes e CRISP-ML(Q) (Studer et al., 2021) ou Data-Driven Scrum para lidar com a incerteza dos dados, e validar valor com MVP enxuto via baseline heurístico ou Wizard of Oz (Ries, 2011)."
+      },
+      "gabarito": "E",
+      "comentario": {
+        "correta": "A alternativa E está correta. O Scrum Guide (2020) eliminou o subtime Development Team (unificando o Scrum Team em três accountabilities: PO, Scrum Master e Developers), qualificou a equipe como autogerenciável (self-managing), removeu a prescrição rígida das três perguntas da Daily Scrum e introduziu o compromisso Product Goal associado ao Product Backlog. Como projetos de IA envolvem incerteza exploratória de dados e viabilidade estatística, Studer et al. (2021) propõem o CRISP-ML(Q) com garantia de qualidade em seis fases até o monitoramento contínuo, enquanto Saltz et al. (Data-Driven Scrum) e o uso de time-boxed spikes desacoplam a experimentação da entrega rígida de software tradicional. Por fim, no Lean Startup (Ries, 2011), um MVP de IA deve validar valor rapidamente via baseline heurístico ou técnica Wizard of Oz antes de custosos treinamentos profundos.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Mito sobre o Manifesto Ágil e Escolha Preditiva Inadequada",
+            "explicacao": "O modelo Cascata não elimina incertezas de dados; ao contrário, agrava o risco de descobrir tardiamente que os dados não sustentam o modelo. Ademais, o Manifesto Ágil (Beck et al., 2001) não proíbe documentação nem planejamento — apenas declara valorizar mais software em funcionamento e resposta a mudanças."
+          },
+          "B": {
+            "tipo_erro": "Norma Desatualizada (Scrum 2017) e Confusão Scrum vs. Kanban",
+            "explicacao": "O Scrum Guide (2020) substituiu Development Team por Developers e retirou a obrigatoriedade das três perguntas da Daily Scrum. Além disso, conforme Anderson (2010), o Kanban é um método evolutivo de fluxo contínuo que não exige papéis fixos (PO/SM) nem Sprints quinzenais."
+          },
+          "C": {
+            "tipo_erro": "Erro sobre MVP e Escopo do CRISP-ML(Q)",
+            "explicacao": "Um MVP (Ries, 2011) não é um produto complexo de baixa qualidade técnica, mas a menor experiência capaz de gerar aprendizado validado (como um baseline simples ou Wizard of Oz). E o CRISP-ML(Q) (Studer et al., 2021) destaca-se justamente por estender a garantia de qualidade desde o entendimento do negócio até o monitoramento e manutenção em produção."
+          },
+          "D": {
+            "tipo_erro": "Inversão das Regras do Scrum Guide (2020)",
+            "explicacao": "O Scrum Guide (2020) manteve o Product Backlog, instituiu o compromisso Product Goal e preservou Sprints com duração fixa máxima de um mês. Também contraria o Lean Startup exigir treinamento pesado proprietário antes de validar o valor com protótipos enxutos."
+          }
+        }
+      },
+      "fato_ancora": "O Scrum Guide (2020) adota Scrum Team único e self-managing com accountabilities (PO, SM, Developers) e Product Goal; em IA, combine-o com Spikes, CRISP-ML(Q)/Data-Driven Scrum e MVPs enxutos (baseline heurístico ou Wizard of Oz) antes de redes profundas."
+    },
+    {
+      "id": "Q008",
+      "numero": 8,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 9,
+      "ponto_titulo": "Educação a Distância: planejamento de componentes curriculares, produção de materiais didáticos digitais, gravação de videoaulas e utilização de Ambientes Virtuais de Aprendizagem",
+      "subassuntos": [
+        "9.4",
+        "9.5",
+        "9.6",
+        "9.7"
+      ],
+      "transversal": "T3",
+      "prioridade": "Altíssima",
+      "ipp": 80,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "PPC Técnico em IA (2026 — Seções 10, 11 e 12)",
+        "Lei nº 9.394/1996 (LDB)",
+        "Decreto nº 12.456/2025",
+        "Lei nº 14.645/2023",
+        "Resolução CNE/CP nº 1/2021",
+        "Resolução nº 050/2020-CONSEPE/UFRN",
+        "Moore & Kearsley (2013)",
+        "Ferreira (2013)"
+      ],
+      "enunciado": "Ao assumir encargos didáticos no IMD/UFRN, um docente EBTT atuará simultaneamente em disciplinas do Curso Técnico em Inteligência Artificial (regido pelo PPC edição 2026) e em componentes de graduação da instituição. Considerando o arcabouço regulatório vigente para Ensino Superior e Educação Profissional e Tecnológica (EPT), a divisão de papéis na EaD do IMD, o sistema de avaliação e a Teoria da Distância Transacional, assinale a alternativa correta:",
+      "alternativas": {
+        "A": "A oferta de cursos de graduação 100% remotos permanece autorizada sem restrições pelo Decreto nº 9.057/2017, ao passo que a Distância Transacional de Moore refere-se exclusivamente à separação geográfica em quilômetros entre estudante e polo presencial, exigindo menor autonomia discente quando o diálogo é reduzido e a estrutura do curso é rígida no ambiente virtual.",
+        "B": "A graduação segue os pisos presenciais/síncronos do Decreto nº 12.456/2025, enquanto o Técnico em IA (EPT) rege-se por LDB, Lei nº 14.645/2023, Res. CNE/CP nº 1/2021 e Res. 050/2020-CONSEPE; no IMD, o Formador planeja/produz com o SPM e orienta o Mediador, exigindo aprovação média >= 5,0, nota >= 3,0, PV > 0 (Genome) e EV > 0 em todas as disciplinas no EaD integral (ed. 2026), com alto diálogo reduzindo a distância transacional.",
+        "C": "Na estrutura operacional do IMD, incumbe ao Professor Mediador elaborar os planos de ensino, gravar videoaulas sem intervenção do Setor de Produção Multimídia (SPM) e formular provas no Multiprova, cabendo ao Professor Formador apenas o plantão presencial nos polos; ademais, a edição 2026 do Técnico em IA simplificou a avaliação para uma única Prova Escrita Presencial (PP) com média 7,0, suprimindo PV, EV, AP e RA.",
+        "D": "O Decreto nº 12.456/2025 proibiu igualmente qualquer oferta a distância na Educação Profissional Técnica de Nível Médio (EPT), motivo pelo qual o PPC edição 2026 do Técnico em IA desativou o AVA Genome e o registro de Participação Virtual (PV), mantendo apenas o Rendimento Acadêmico (RA) com peso 100 nas disciplinas remotas e substituindo provas presenciais pela Prova Online (PO) sem avaliação presencial nos polos.",
+        "E": "Os referenciais didáticos adotados no IMD (Ferreira, 2013) preconizam a gravação contínua e sem cortes de aulas expositivas presenciais de duas horas sem suporte de equipe multidisciplinar, bastando ao estudante do módulo integralmente a distância alcançar nota 3,0 em pelo menos uma disciplina e compensar PV ou EV zerados nas demais pela média aritmética simples entre os componentes curriculares."
+      },
+      "gabarito": "B",
+      "comentario": {
+        "correta": "A alternativa B está correta. O Decreto nº 12.456/2025 revogou o Decreto nº 9.057/2017 no âmbito da Educação Superior, extinguindo graduações 100% remotas e fixando pisos presenciais/síncronos; já os cursos técnicos (EPT) seguem a LDB, a Lei nº 14.645/2023, a Resolução CNE/CP nº 1/2021 e a Resolução nº 050/2020-CONSEPE/UFRN. Na operação do IMD (PPC Técnico, Seções 10–12), o Professor Formador planeja o componente, elabora materiais/videoaulas com apoio da Equipe Multidisciplinar/SPM e orienta pedagogicamente o Professor Mediador (que atua diretamente junto às turmas nos polos e no AVA). Pela edição 2026 do PPC Técnico, a aprovação no módulo exige média ponderada >= 5,0, nota >= 3,0 em todas as disciplinas e participação mínima (frequência >= 75% ou, no módulo integralmente a distância, PV > 0 no Genome e EV > 0 em todas as disciplinas). Por fim, segundo Moore & Kearsley (2013), ampliar o diálogo reduz a distância transacional psicológica e comunicacional.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Norma Revogada e Inversão da Distância Transacional",
+            "explicacao": "O Decreto nº 9.057/2017 foi revogado em maio de 2025 pelo Decreto nº 12.456/2025, que extinguiu graduações 100% remotas. Na Teoria de Moore, a distância transacional é comunicacional e psicológica (não geográfica em km), e quanto maior a distância transacional (menos diálogo e estrutura mais rígida), maior — e não menor — é a autonomia exigida do estudante."
+          },
+          "C": {
+            "tipo_erro": "Inversão de Papéis Docentes e Erro no Sistema Avaliativo",
+            "explicacao": "Inverte as atribuições de Professor Formador e Professor Mediador (PPC Técnico, Seção 12), ignora o papel do SPM/Equipe Multidisciplinar e descreve falsamente a avaliação: o Técnico em IA combina PV, EV, AP, PP e RA com média >= 5,0 e mínima >= 3,0."
+          },
+          "D": {
+            "tipo_erro": "Confusão entre Regimes (Graduação vs. EPT) e Erro em PO/RA",
+            "explicacao": "O Decreto nº 12.456/2025 regula a Educação Superior e não proibiu a EaD na EPT. Na edição 2026 do PPC Técnico, o Genome e a PV foram mantidos; na verdade, a Prova Online (PO) foi substituída por Prova Presencial Escrita nas disciplinas integralmente a distância, e o RA com peso 100 aplica-se às disciplinas presenciais, não às remotas."
+          },
+          "E": {
+            "tipo_erro": "Erro Pedagógico em Videoaulas e Critério de Aprovação",
+            "explicacao": "Ferreira (2013) e as diretrizes do SPM defendem linguagem dialógica, roteirização, microlearning e acessibilidade com apoio multidisciplinar — nunca a gravação contínua de 2 horas de aula presencial sem cortes. Além disso, exige-se nota >= 3,0, PV > 0 e EV > 0 em todas as disciplinas do módulo integralmente a distância."
+          }
+        }
+      },
+      "fato_ancora": "Decreto nº 12.456/2025 revogou o Dec. 9.057/2017 na graduação, enquanto a EPT do Técnico IMD segue LDB, Lei 14.645/2023, Res. CNE/CP 1/2021 e Res. 050/2020-CONSEPE; Formador (com SPM) e Mediador atuam de forma complementar, com média >= 5,0, min >= 3,0 e PV > 0 e EV > 0 em todas as disciplinas no EaD integral (ed. 2026)."
+    },
+    {
+      "id": "Q009",
+      "numero": 9,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 8,
+      "ponto_titulo": "Ética e aspectos regulatórios relacionados à Inteligência Artificial",
+      "subassuntos": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "transversal": "T4",
+      "prioridade": "Alta",
+      "ipp": 74,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Regulamento (UE) 2024/1689 (EU AI Act)",
+        "PL nº 2.338/2023",
+        "Lei nº 13.709/2018 (LGPD Art. 20 pós-Lei 13.853/2019)",
+        "Barocas, Hardt & Narayanan (2023)",
+        "Ribeiro et al. (2016 — LIME)",
+        "Lundberg & Lee (2017 — SHAP)",
+        "PPC Técnico IMD1101 / PPC BIA Seção 2.4.1 e IMD3012"
+      ],
+      "enunciado": "Uma instituição pública brasileira avalia implantar um sistema baseado em aprendizado de máquina para análise de elegibilidade a microcrédito produtivo, prevendo também justificativas individuais aos solicitantes. Ao emitir parecer técnico-regulatório alinhado às disciplinas IMD1101 (IA e Ética) e IMD3012 (IA, Equidade e Direitos), qual análise reflete com exatidão o panorama normativo vigente em 2026 e os limites matemáticos de justiça algorítmica e explicabilidade (XAI)?",
+      "alternativas": {
+        "A": "No Brasil, o PL nº 2.338/2023 já vigora como lei federal sancionada desde dezembro de 2024 e exige, em conjunto com a redação vigente do Art. 20 da LGPD, que toda revisão de decisão automatizada de concessão de crédito seja conduzida obrigatoriamente por uma pessoa natural, sob pena de nulidade administrativa imediata e exclusão integral da base de dados.",
+        "B": "O EU AI Act permanece em 2026 como mera proposta legislativa de 2021 sem vigor normativo vinculante na União Europeia, enquanto a simples remoção das colunas de raça e gênero do conjunto de treinamento (fairness through unawareness) garante matematicamente a satisfação simultânea de Paridade Demográfica, Igualdade de Oportunidades e Calibração por grupo demográfico.",
+        "C": "O Regulamento (UE) 2024/1689 proíbe modelos de redes neurais por tipo de algoritmo e classifica sistemas de escoragem de crédito na categoria de risco mínimo, devendo as explicações individuais utilizar o método LIME por ser o único fundamentado em valores de Shapley da teoria dos jogos cooperativos com garantias axiomáticas de consistência e acurácia local.",
+        "D": "O EU AI Act (Reg. UE 2024/1689) vigora em 4 níveis de risco + GPAI (crédito = alto risco); no Brasil, o PL 2.338/2023 segue em tramitação e a LGPD (Art. 20, pós-Lei 13.853/2019) prevê revisão sem exigir 'pessoa natural'. Barocas et al. (2023) provam conflito entre Paridade Demográfica, Igualdade de Oportunidades e Calibração sob taxas-base distintas (e proxies), usando-se SHAP (Shapley) ou LIME (local).",
+        "E": "Técnicas como LIME e SHAP constituem arquiteturas de redes neurais intrinsecamente interpretáveis que dispensam o direito de revisão do Art. 20 da LGPD, enquanto o Regulamento (UE) 2024/1689 configura diretriz voluntária análoga ao NIST AI RMF, classificando a pontuação social governamental (social scoring) como risco limitado sujeito apenas à transparência documental e marcação sintética básica."
+      },
+      "gabarito": "D",
+      "comentario": {
+        "correta": "A alternativa D está correta. O Regulamento (UE) 2024/1689 (EU AI Act) entrou em vigor em 01/08/2024 com aplicação escalonada (2025–2027), organizando sistemas em quatro níveis de risco — inaceitável (proibidos), alto risco (onde se insere crédito/elegibilidade), risco limitado (transparência do Art. 50) e risco mínimo — mais regras para GPAI. No Brasil, o PL nº 2.338/2023 é Projeto de Lei ainda em tramitação (aprovado no Senado em dez/2024, remetido à Câmara em mar/2025, urgência aprovada em dez/2026 e votação prevista para fev/2027), não lei sancionada; e o Art. 20 da LGPD (redação alterada pela Lei nº 13.853/2019) garante a revisão de decisões unicamente automatizadas sem conter a exigência literal de 'pessoa natural'. Em justiça algorítmica, Barocas, Hardt & Narayanan (2023) provam os teoremas de impossibilidade entre independência, separação e suficiência quando as taxas-base diferem, além do efeito de variáveis proxy (ex.: CEP). Em XAI post-hoc, SHAP (Lundberg & Lee, 2017) utiliza valores de Shapley garantindo consistência e acurácia local, enquanto LIME (Ribeiro et al., 2016) ajusta um substituto linear local por perturbação.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Erro sobre Status Legislativo e Pegadinha do Art. 20 da LGPD",
+            "explicacao": "O PL nº 2.338/2023 ainda é projeto de lei em tramitação (não lei sancionada em vigor). Ademais, a Lei nº 13.853/2019 suprimiu do caput do Art. 20 da LGPD a exigência literal de que a revisão seja feita exclusivamente por 'pessoa natural', preservando o direito à revisão."
+          },
+          "B": {
+            "tipo_erro": "Desatualização Regulatória e Falácia de Fairness through Unawareness",
+            "explicacao": "O EU AI Act (Regulamento UE 2024/1689) já está em vigor desde agosto de 2024, superando a proposta de 2021. Além disso, remover atributos protegidos não impede discriminação indireta por variáveis proxy, e Barocas et al. (2023) demonstram que os três critérios matemáticos de fairness são mutuamente incompatíveis sob taxas-base desiguais."
+          },
+          "C": {
+            "tipo_erro": "Erro sobre Regulação por Risco e Inversão LIME vs. SHAP",
+            "explicacao": "O EU AI Act regula por risco e caso de uso (não proíbe redes neurais por algoritmo), enquadrando avaliação de crédito como alto risco (e não risco mínimo). Quem se fundamenta nos valores de Shapley com garantias de consistência é o SHAP (Lundberg & Lee, 2017), e não o LIME (Ribeiro et al., 2016)."
+          },
+          "E": {
+            "tipo_erro": "Erro sobre XAI, Natureza do EU AI Act e Risco Inaceitável",
+            "explicacao": "LIME e SHAP são métodos explicativos post-hoc agnósticos ao modelo, não arquiteturas intrinsecamente interpretáveis de treinamento, e não afastam direitos da LGPD. O EU AI Act é regulamento vinculante (diferente do voluntário NIST AI RMF), e social scoring governamental é risco inaceitável proibido pelo Art. 5º, não risco limitado."
+          }
+        }
+      },
+      "fato_ancora": "EU AI Act (Reg. UE 2024/1689) está em vigor por níveis de risco + GPAI; PL 2.338/2023 é PL em tramitação; Art. 20 da LGPD (pós-Lei 13.853/2019) não traz exigência literal de 'pessoa natural'; critérios de fairness conflitam sob taxas-base distintas e proxies; SHAP usa Shapley e LIME usa substituto linear local."
+    },
+    {
+      "id": "Q010",
+      "numero": 10,
+      "lote": "Lote 01 — Cobertura Completa IPP",
+      "ponto": 7,
+      "ponto_titulo": "Empreendedorismo tecnológico, propriedade intelectual e transferência de tecnologia",
+      "subassuntos": [
+        "7.3",
+        "7.4",
+        "7.7",
+        "5.2",
+        "5.4"
+      ],
+      "transversal": "T5",
+      "prioridade": "Média-Alta",
+      "ipp": 63,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Manual de Oslo 4ª ed. (OCDE/Eurostat, 2018)",
+        "Carayannis & Campbell (2009)",
+        "Lei nº 9.609/1998",
+        "Lei nº 9.279/1996 (LPI)",
+        "Portaria INPI/PR nº 411/2020",
+        "Lei nº 10.973/2004",
+        "LC nº 182/2021 (CPSI)",
+        "AGIR/UFRN e Projeto Metrópole IA 360"
+      ],
+      "enunciado": "Pesquisadores do nIACD/IMD/UFRN desenvolveram um sistema embarcado de visão computacional e aprendizado de máquina que reduz falhas em linhas de manufatura industrial. Planeja-se proteger os ativos intelectuais gerados, transferir a tecnologia via incubação no ecossistema Metrópole Parque / Inova Metrópole e validar um projeto piloto em órgão público. Considerando o Manual de Oslo (4ª ed., 2018), os modelos de hélice de inovação, a legislação brasileira de Propriedade Intelectual, o Marco Legal de CT&I e o Marco Legal das Startups, assinale a orientação correta:",
+      "alternativas": {
+        "A": "A 4ª edição do Manual de Oslo (2018) mantém exclusivamente a divisão em quatro tipos independentes de inovação (produto, processo, marketing e organizacional), cabendo aos pesquisadores da UFRN a titularidade exclusiva individual da criação intelectual desenvolvida nos laboratórios do nIACD, sem intermediação da AGIR ou incidência das regras da Lei nº 10.973/2004 sobre transferência.",
+        "B": "Nos termos da Lei nº 9.609/1998 e da Portaria INPI/PR nº 411/2020, o código-fonte do sistema de IA deve ser protegido como patente de Modelo de Utilidade por 15 anos no INPI, enquanto modelos matemáticos puros e algoritmos abstratos são livremente patenteáveis como Patente de Invenção independentemente de qualquer efeito técnico aplicado à linha produtiva ou comprovação de atividade inventiva.",
+        "C": "O Metrópole IA 360 reflete a Hélice Quádrupla (Carayannis & Campbell, 2009) e a inovação segue Oslo 4ª ed. (2018: Produto e Processo de Negócio); o código tem direito autoral (Lei 9.609/98) e a IIC com efeito técnico pleiteia Patente de Invenção, não Modelo de Utilidade (Portaria INPI 411/2020), gerida pela AGIR/UFRN (Lei 10.973/04: 5% a 1/3 ao criador), com teste via CPSI (LC 182/21) facultando fornecimento sem nova licitação.",
+        "D": "Nenhuma invenção que incorpore algoritmos de IA ou programa de computador é patenteável no Brasil em qualquer circunstância, devendo os pesos treinados receber registro prévio obrigatório de segredo industrial no INPI válido por 20 anos, enquanto o CPSI (LC nº 182/2021) dispensa qualquer certame seletivo prévio e veda expressamente a contratação subsequente da solução validada pela administração pública.",
+        "E": "O simples depósito do pedido de proteção na AGIR ou a publicação de artigo científico já caracteriza inovação concluída no Manual de Oslo (2018) — norma restrita ao setor manufatureiro no arranjo da Hélice Tripla que inclui a sociedade civil como quarto pilar —, assegurando a Lei nº 10.973/2004 participação mínima fixa de 50% dos ganhos econômicos aos pesquisadores criadores sobre receitas de licenciamento."
+      },
+      "gabarito": "C",
+      "comentario": {
+        "correta": "A alternativa C está correta. Carayannis & Campbell (2009) expandem a Hélice Tripla para a Hélice Quádrupla ao incorporar a sociedade civil, espelhando exatamente o arranjo do Metrópole IA 360 (UFRN/IMD + Metrópole Parque/empresas + Governo/FINEP/FAPERN + Sociedade). A 4ª edição do Manual de Oslo (2018) consolidou os tipos principais de inovação em Produto e Processo de Negócio. No Brasil, programas de computador protegem-se por Direito Autoral via Lei nº 9.609/1998 (50 anos, registro facultativo), mas uma Invenção Implementada em Computador (IIC) envolvendo IA pode ser protegida como Patente de Invenção (não Modelo de Utilidade) pela Portaria INPI/PR nº 411/2020 quando resolve problema técnico com efeito técnico. Desenvolvida em ICT pública, a titularidade pertence à UFRN sob gestão da AGIR (NIT), garantindo ao criador participação entre 5% e 1/3 dos ganhos econômicos (Lei nº 10.973/2004, Art. 13). Por fim, o CPSI (LC nº 182/2021, Arts. 12–15) permite licitação especial para testar inovação e faculta contrato posterior de fornecimento sem nova licitação.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Edição Desatualizada do Manual de Oslo e Erro de Titularidade",
+            "explicacao": "A classificação em 4 tipos (produto, processo, marketing e organizacional) é da 3ª edição do Manual de Oslo (2005); a 4ª edição (2018) consolidou-a em Produto e Processo de Negócio. Além disso, criações desenvolvidas com recursos/laboratórios da ICT têm titularidade da instituição (gerida pelo NIT — AGIR/UFRN), e não exclusiva individual do pesquisador."
+          },
+          "B": {
+            "tipo_erro": "Erro na Proteção de Software e Patenteabilidade de Algoritmos",
+            "explicacao": "Software é protegido por direito autoral na Lei nº 9.609/1998 (50 anos), não por Modelo de Utilidade; modelos matemáticos e métodos abstratos não são patenteáveis (LPI, Art. 10, I), e IICs só são patenteáveis como Patente de Invenção se apresentarem efeito técnico (Portaria INPI/PR nº 411/2020)."
+          },
+          "D": {
+            "tipo_erro": "Erro sobre Patente de IIC, Segredo Industrial e CPSI",
+            "explicacao": "É incorreto afirmar proibição absoluta de patente para aplicações de IA: havendo efeito técnico, cabe Patente de Invenção. O segredo industrial (LPI, Art. 195) não exige registro no INPI nem possui prazo fixo de 20 anos (dura enquanto mantido o sigilo). Já o CPSI exige modalidade especial de licitação para teste e faculta — em vez de vedar — o fornecimento subsequente sem nova licitação."
+          },
+          "E": {
+            "tipo_erro": "Confusão Invenção vs. Inovação, Hélice e Percentual Legal",
+            "explicacao": "Depósito de patente ou artigo constitui invenção/produção científica; inovação exige implementação efetiva no mercado ou sociedade. O Manual de Oslo (2018) abrange serviços e setor público; quem incorpora a sociedade civil é a Hélice Quádrupla (não a Tripla); e o Art. 13 da Lei nº 10.973/2004 fixa participação do criador entre 5% e 1/3, não 50%."
+          }
+        }
+      },
+      "fato_ancora": "Oslo 2018 consolida Produto e Processo de Negócio; Hélice Quádrupla soma sociedade civil; código segue Direito Autoral (Lei nº 9.609/98), IIC com efeito técnico segue Patente de Invenção (Portaria INPI 411/2020); AGIR/UFRN garante 5% a 1/3 ao criador (Lei nº 10.973/04); e CPSI (LC nº 182/21) permite testar e depois contratar fornecimento sem nova licitação."
+    }
+  ]
+}

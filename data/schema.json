@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Banco de Questões — Concurso IMD/UFRN Edital 109/2026-PROGESP",
+  "type": "object",
+  "required": ["meta", "questoes"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["titulo", "carreira", "versao", "ultima_atualizacao"],
+      "properties": {
+        "titulo": { "type": "string" },
+        "carreira": { "type": "string" },
+        "versao": { "type": "string" },
+        "ultima_atualizacao": { "type": "string" }
+      }
+    },
+    "questoes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "numero",
+          "lote",
+          "ponto",
+          "ponto_titulo",
+          "subassuntos",
+          "prioridade",
+          "ipp",
+          "dificuldade",
+          "bloom",
+          "formato",
+          "fontes_ancora",
+          "enunciado",
+          "alternativas",
+          "gabarito",
+          "comentario",
+          "fato_ancora"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^Q[0-9]{3,}$" },
+          "numero": { "type": "integer", "minimum": 1 },
+          "lote": { "type": "string", "minLength": 2 },
+          "ponto": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "ponto_titulo": { "type": "string", "minLength": 3 },
+          "subassuntos": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "transversal": { "type": ["string", "null"] },
+          "prioridade": {
+            "type": "string",
+            "enum": ["Crítica", "Altíssima", "Alta", "Média-Alta", "Média"]
+          },
+          "ipp": { "type": "number", "minimum": 0, "maximum": 100 },
+          "dificuldade": {
+            "type": "string",
+            "enum": ["Intermediária", "Avançada", "Muito Avançada"]
+          },
+          "bloom": { "type": "string" },
+          "formato": { "type": "string" },
+          "fontes_ancora": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "enunciado": { "type": "string", "minLength": 20 },
+          "alternativas": {
+            "type": "object",
+            "required": ["A", "B", "C", "D", "E"],
+            "properties": {
+              "A": { "type": "string", "minLength": 5 },
+              "B": { "type": "string", "minLength": 5 },
+              "C": { "type": "string", "minLength": 5 },
+              "D": { "type": "string", "minLength": 5 },
+              "E": { "type": "string", "minLength": 5 }
+            },
+            "additionalProperties": false
+          },
+          "gabarito": { "type": "string", "enum": ["A", "B", "C", "D", "E"] },
+          "comentario": {
+            "type": "object",
+            "required": ["correta", "incorretas"],
+            "properties": {
+              "correta": { "type": "string", "minLength": 20 },
+              "incorretas": {
+                "type": "object",
+                "minProperties": 4,
+                "maxProperties": 4
+              }
+            }
+          },
+          "fato_ancora": { "type": "string", "minLength": 15 }
+        }
+      }
+    }
+  }
+}

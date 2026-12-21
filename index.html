@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado IMD/UFRN · Edital 109/2026-PROGESP · IA</title>
+  <meta name="description" content="Plataforma interativa de simulado e revisão comentada para o Concurso EBTT IMD/UFRN — Edital nº 109/2026 (Inovação Tecnológica em Inteligência Artificial)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Pular para a questão</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">EBTT · UFRN/IMD</span>
+        <div class="brand-text">
+          <h1>Simulado Edital 109/2026</h1>
+          <p class="brand-sub">Inovação Tecnológica em Inteligência Artificial</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Modo de uso">
+        <button type="button" class="tab-btn active" data-view="pratica" aria-pressed="true">Prática Guiada</button>
+        <button type="button" class="tab-btn" data-view="prova" aria-pressed="false">Modo Prova</button>
+        <button type="button" class="tab-btn" data-view="ancoras" aria-pressed="false">Fatos-Âncora</button>
+        <button type="button" class="tab-btn" data-view="matriz" aria-pressed="false">Matriz IPP</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-import" title="Carregar novas questões JSON ou copiar prompt de geração">
+          + Carregar JSON
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-theme" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-ribbon" aria-label="Resumo de desempenho">
+    <div class="stats-inner">
+      <div class="stat-pill">
+        <span class="stat-label">Banco Ativo</span>
+        <strong class="stat-value" id="stat-total">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Respondidas</span>
+        <strong class="stat-value" id="stat-answered">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Acurácia</span>
+        <strong class="stat-value" id="stat-accuracy">—</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Marcadas</span>
+        <strong class="stat-value" id="stat-bookmarks">0</strong>
+      </div>
+      <div class="stat-pill exam-timer-pill hidden" id="exam-timer-pill">
+        <span class="stat-label">Cronômetro</span>
+        <strong class="stat-value mono" id="exam-timer-display">00:00</strong>
+      </div>
+      <div class="stats-spacer"></div>
+      <div class="exam-controls hidden" id="exam-controls">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-finish-exam">Entregar Prova</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-exam">Reiniciar Prova</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-export-all" title="Baixar todas as questões atuais (incluindo importadas) em JSON">Exportar JSON</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-progress" title="Zerar respostas salvas localmente">Zerar Respostas</button>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <!-- VIEW: PRÁTICA E MODO PROVA -->
+    <div id="view-workspace" class="workspace-grid">
+      <aside class="sidebar" aria-label="Filtros e mapa de questões">
+        <div class="panel filters-panel">
+          <div class="panel-header">
+            <h2>Filtros do Caderno</h2>
+            <button type="button" class="link-btn" id="btn-clear-filters">Limpar</button>
+          </div>
+
+          <div class="field-group">
+            <label for="filter-search">Busca textual / Subassunto</label>
+            <input type="search" id="filter-search" placeholder="Ex.: LGPD, RAG, UDL, Oslo, PBIA..." autocomplete="off" />
+          </div>
+
+          <div class="field-group">
+            <label for="filter-ponto">Ponto do Edital</label>
+            <select id="filter-ponto">
+              <option value="all">Todos os pontos (1–10)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="filter-prioridade">Prioridade IPP</label>
+              <select id="filter-prioridade">
+                <option value="all">Todas</option>
+                <option value="Crítica">Crítica</option>
+                <option value="Altíssima">Altíssima</option>
+                <option value="Alta">Alta</option>
+                <option value="Média-Alta">Média-Alta</option>
+                <option value="Média">Média</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="filter-status">Status</label>
+              <select id="filter-status">
+                <option value="all">Todas</option>
+                <option value="unanswered">Não respondidas</option>
+                <option value="correct">Acertos</option>
+                <option value="wrong">Erros</option>
+                <option value="bookmarked">Marcadas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="filter-lote">Lote</label>
+            <select id="filter-lote">
+              <option value="all">Todos os lotes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel navigator-panel">
+          <div class="panel-header">
+            <h2>Caderno (<span id="nav-count">0</span>)</h2>
+            <span class="hint-text">Atalhos: ← →</span>
+          </div>
+          <div class="question-grid" id="question-grid" role="list"></div>
+          <div class="legend-row">
+            <span><i class="dot dot-correct"></i>Acerto</span>
+            <span><i class="dot dot-wrong"></i>Erro</span>
+            <span><i class="dot dot-flagged"></i>Marcada</span>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main-workspace" class="main-column">
+        <div id="loading-banner" class="panel state-panel">
+          Carregando caderno de questões...
+        </div>
+
+        <div id="empty-state" class="panel state-panel hidden">
+          <h3>Nenhuma questão corresponde aos filtros</h3>
+          <p>Ajuste os filtros na barra lateral ou carregue um novo lote de questões JSON.</p>
+          <button type="button" class="btn btn-primary" id="btn-empty-reset">Mostrar todas</button>
+        </div>
+
+        <div id="exam-summary-banner" class="panel summary-banner hidden" role="status"></div>
+
+        <article id="question-card" class="panel question-card hidden">
+          <header class="q-header">
+            <div class="q-badges">
+              <span class="badge badge-id mono" id="q-id">Q001</span>
+              <span class="badge badge-priority" id="q-priority">Crítica · IPP 95%</span>
+              <span class="badge badge-ponto" id="q-ponto">Ponto 4</span>
+              <span class="badge badge-diff" id="q-diff">Avançada</span>
+              <span class="badge badge-lote mono" id="q-lote">lote_01</span>
+            </div>
+            <div class="q-header-actions">
+              <button type="button" class="btn-icon" id="btn-bookmark" aria-pressed="false" title="Marcar questão para revisão">
+                ☆ Marcar
+              </button>
+            </div>
+          </header>
+
+          <div class="q-taxonomy">
+            <p class="q-ponto-title" id="q-ponto-title"></p>
+            <div class="q-tags" id="q-subassuntos"></div>
+          </div>
+
+          <div class="q-stem" id="q-enunciado"></div>
+
+          <div class="options-list" id="options-list" role="radiogroup" aria-label="Alternativas"></div>
+
+          <div class="q-action-bar">
+            <div class="q-nav-buttons">
+              <button type="button" class="btn btn-ghost" id="btn-prev">← Anterior</button>
+              <button type="button" class="btn btn-ghost" id="btn-next">Próxima →</button>
+            </div>
+            <div class="q-submit-group">
+              <span class="keyboard-hint">Teclas <kbd>A</kbd>–<kbd>E</kbd> · <kbd>Enter</kbd> confirma</span>
+              <button type="button" class="btn btn-primary" id="btn-confirm" disabled>Confirmar Resposta</button>
+            </div>
+          </div>
+
+          <!-- RAIO-X DE BANCA -->
+          <section id="explanation-panel" class="explanation-panel hidden" aria-live="polite">
+            <div class="exp-status-bar" id="exp-status-bar"></div>
+
+            <div class="exp-block exp-correct-block">
+              <div class="exp-block-head">
+                <span class="exp-kicker">Justificativa da Alternativa Correta</span>
+                <strong class="mono" id="exp-gabarito-tag">Gabarito: A</strong>
+              </div>
+              <p id="exp-correta-text"></p>
+            </div>
+
+            <div class="exp-block">
+              <div class="exp-block-head">
+                <span class="exp-kicker">Diagnóstico das Alternativas Incorretas</span>
+              </div>
+              <div class="wrong-list" id="exp-incorretas-list"></div>
+            </div>
+
+            <div class="exp-anchor-box">
+              <span class="exp-kicker">Fato-Âncora para Memorização</span>
+              <p id="exp-fato-ancora"></p>
+            </div>
+
+            <div class="exp-sources">
+              <span class="exp-kicker">Fontes Oficiais & Referências</span>
+              <ul id="exp-fontes-list"></ul>
+            </div>
+          </section>
+        </article>
+      </main>
+    </div>
+
+    <!-- VIEW: FATOS-ÂNCORA -->
+    <section id="view-ancoras" class="panel single-view hidden" aria-label="Caderno de Fatos-Âncora">
+      <div class="single-view-head">
+        <div>
+          <h2>Caderno de Fatos-Âncora & Pegadinhas</h2>
+          <p>Sínteses verificadas das questões já carregadas para revisão rápida de véspera.</p>
+        </div>
+        <select id="ancora-filter-ponto" aria-label="Filtrar fatos-âncora por ponto">
+          <option value="all">Todos os pontos</option>
+        </select>
+      </div>
+      <div id="ancoras-list" class="ancoras-grid"></div>
+    </section>
+
+    <!-- VIEW: MATRIZ IPP -->
+    <section id="view-matriz" class="panel single-view hidden" aria-label="Matriz de Cobertura IPP">
+      <div class="single-view-head">
+        <div>
+          <h2>Matriz de Cobertura por Ponto do Edital (IPP)</h2>
+          <p>Distribuição das questões no banco atual comparada ao Índice de Probabilidade Ponderada da prova IMD/UFRN.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="ipp-table">
+          <thead>
+            <tr>
+              <th>Ponto</th>
+              <th>Título no Edital</th>
+              <th>IPP</th>
+              <th>Prioridade</th>
+              <th>Questões no Banco</th>
+              <th>Seu Desempenho</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="matriz-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: IMPORTAR / ADICIONAR QUESTÕES -->
+  <div id="import-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-dialog panel">
+      <div class="modal-header">
+        <h2 id="import-modal-title">Carregar Novas Questões (JSON)</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-import" aria-label="Fechar modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-intro">
+          Você pode gerar novos lotes pedindo diretamente ao agente no chat (ex.: <em>"Adicione 5 questões do Ponto 10"</em>) ou colando/enviando abaixo um arquivo <code>.json</code> no padrão do simulado. Questões importadas aqui ficam salvas no navegador (<code>localStorage</code>).
+        </p>
+
+        <div class="modal-toolbar">
+          <label class="btn btn-secondary btn-sm file-label">
+            Selecionar arquivo .json
+            <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-prompt">Copiar Prompt Gerador p/ Agente</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-custom">Remover Lotes Locais (<span id="custom-count">0</span>)</button>
+        </div>
+
+        <div class="field-group">
+          <label for="import-json-text">Cole o JSON (objeto completo com <code>questoes</code> ou array <code>[...]</code>)</label>
+          <textarea id="import-json-text" rows="10" class="mono" spellcheck="false" placeholder='{"questoes": [ ... ]}'></textarea>
+        </div>
+
+        <div id="import-feedback" class="import-feedback hidden" role="alert"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-import">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-import">Validar e Adicionar ao Banco</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Simulado IMD/UFRN · Edital nº 109/2026-PROGESP · Código estático compatível com GitHub Pages · Dados salvos localmente no navegador.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
