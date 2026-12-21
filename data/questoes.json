@@ -2,7 +2,7 @@
   "meta": {
     "titulo": "Simulado IMD/UFRN — Edital nº 109/2026-PROGESP",
     "carreira": "Magistério EBTT — Inovação Tecnológica em Inteligência Artificial",
-    "versao": "1.1.0",
+    "versao": "1.2.0",
     "ultima_atualizacao": "2026-12-21"
   },
   "questoes": [
@@ -559,6 +559,1619 @@
         }
       },
       "fato_ancora": "Projetos Integradores em ABP (Bender, 2014) exigem questão motriz real, artefato validado com governança de dados, extensão dialógica (>=10% na graduação, Res. CNE/CES nº 7/2018) e rubricas combinando processo, produto e autoria individual."
+    },
+    {
+      "id": "Q011",
+      "numero": 11,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 1,
+      "ponto_titulo": "Inteligência Artificial aplicada à inovação tecnológica",
+      "subassuntos": [
+        "1.2",
+        "1.3"
+      ],
+      "transversal": "T1",
+      "prioridade": "Crítica",
+      "ipp": 93,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Faceli et al. (2020/2021)",
+        "Russell & Norvig (2022)",
+        "Foster (2023)",
+        "Sutton & Barto (2018)"
+      ],
+      "enunciado": "Uma operadora logística regional deseja inovar sua malha operacional atendendo simultaneamente a três frentes: (i) identificar perfis ocultos de pedidos atípicos sem rótulos históricos prévios; (ii) otimizar decisões sequenciais de despacho dinâmico de veículos sob recompensas acumuladas; e (iii) sintetizar cenários inéditos de estresse de demanda a partir dos registros operacionais. Considerando os paradigmas de Aprendizado de Máquina e a IA Generativa, a combinação tecnicamente adequada é:",
+      "alternativas": {
+        "A": "Adotar aprendizado supervisionado para descobrir agrupamentos sem rótulos prévios e empregar classificadores discriminativos P(Y|X) para sintetizar novos cenários de demanda.",
+        "B": "Aplicar aprendizado não supervisionado nos padrões sem rótulos, aprendizado por reforço no despacho sequencial sob recompensas e modelos generativos nos cenários sintéticos.",
+        "C": "Empregar aprendizado por reforço para clusterização estática sem função de recompensa e usar IA generativa para dispensar validação empírica sobre dados operacionais reais.",
+        "D": "Utilizar regressão supervisionada sem variáveis-alvo na segmentação exploratória dos pedidos e aplicar modelos de difusão como política de despacho sequencial em tempo real.",
+        "E": "Restringir o sistema a regras determinísticas fixas sem adaptação estatística e adotar modelos discriminativos apenas para gerar trajetórias sintéticas inéditas de tráfego."
+      },
+      "gabarito": "B",
+      "comentario": {
+        "correta": "A alternativa B está correta. Conforme Faceli et al. (2020/2021) e Russell & Norvig (2022), problemas exploratórios sem variáveis-alvo rotuladas (agrupamento e detecção de anomalias não supervisionada) demandam aprendizado não supervisionado; problemas de decisão sequencial mediante interação com o ambiente e maximização de retorno acumulado configuram Processos de Decisão de Markov tratados por aprendizado por reforço (Sutton & Barto, 2018); e a síntese de novos cenários plausíveis requer modelos generativos capazes de aprender a distribuição dos dados P(X) ou P(X,Y) (Foster, 2023).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inversão de Paradigma e Confusão Discriminativa vs. Generativa",
+            "explicacao": "O aprendizado supervisionado exige exemplos rotulados previamente; além disso, modelos discriminativos estimam P(Y|X) para classificar ou regredir, não sendo adequados para sintetizar novas instâncias de dados."
+          },
+          "C": {
+            "tipo_erro": "Inadequação de Reforço e Mito da Autossuficiência Sintética",
+            "explicacao": "O aprendizado por reforço depende essencialmente de sinais de recompensa em interação sequencial, não de clusterização estática; ademais, dados sintéticos não eliminam a necessidade de validação em dados reais."
+          },
+          "D": {
+            "tipo_erro": "Contradição Conceitual sobre Supervisão e Difusão",
+            "explicacao": "Regressão supervisionada pressupõe variável-alvo contínua rotulada; já modelos de difusão (Ho et al., 2020; Foster, 2023) são voltados à geração por remoção iterativa de ruído, e não ao controle sequencial via política MDP."
+          },
+          "E": {
+            "tipo_erro": "Rejeição de Aprendizagem e Erro sobre Modelos Discriminativos",
+            "explicacao": "Regras fixas não capturam padrões latentes desconhecidos nem se adaptam à dinâmica de tráfego, e modelos discriminativos não geram trajetórias inéditas como modelos generativos."
+          }
+        }
+      },
+      "fato_ancora": "Aprendizado não supervisionado descobre estruturas sem rótulos; aprendizado por reforço otimiza decisões sequenciais via recompensas (MDP); e modelos generativos modelam P(X) ou P(X,Y) para sintetizar novas instâncias, diferenciando-se dos discriminativos P(Y|X)."
+    },
+    {
+      "id": "Q012",
+      "numero": 12,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 1,
+      "ponto_titulo": "Inteligência Artificial aplicada à inovação tecnológica",
+      "subassuntos": [
+        "1.6",
+        "1.8",
+        "1.9"
+      ],
+      "transversal": "T5",
+      "prioridade": "Crítica",
+      "ipp": 93,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2024)",
+        "Géron (2021)",
+        "Goodfellow et al. (2016)",
+        "Vajjala et al. (2020)"
+      ],
+      "enunciado": "Um projeto de inovação em aquicultura de precisão instala câmeras e sensores IoT em tanques rurais com conectividade intermitente, visando detectar imediatamente sinais visuais de estresse nos cardumes e, em paralelo, indexar laudos veterinários históricos por PLN para apoio técnico. Considerando requisitos de Visão Computacional, PLN, Computação de Alto Desempenho (HPC) e Edge AI/TinyML, a estratégia arquitetural correta é:",
+      "alternativas": {
+        "A": "Executar o treinamento pesado de Visão Computacional e PLN em infraestrutura HPC ou nuvem e embarcar modelos compactos via Edge AI/TinyML nos nós IoT para inferência local de baixa latência.",
+        "B": "Realizar o treinamento distribuído das redes neurais profundas nos próprios microcontroladores TinyML dos tanques, usando o cluster HPC apenas para encaminhar alertas simples aos produtores.",
+        "C": "Transmitir fluxos contínuos de vídeo bruto sem compressão para inferência síncrona exclusiva na nuvem, assumindo que conectividade rural intermitente não prejudica detecções em tempo real.",
+        "D": "Dispensar aceleração por GPUs no treinamento de modelos visuais e linguísticos de larga escala, mantendo pesos em precisão FP64 sem compressão nos dispositivos embarcados de baixa memória.",
+        "E": "Substituir a inferência embarcada junto aos sensores por processamento em lote mensal fora de linha e aplicar modelos de Visão Computacional exclusivamente para classificar laudos textuais."
+      },
+      "gabarito": "A",
+      "comentario": {
+        "correta": "A alternativa A está correta. Conforme Huyen (2024) e Goodfellow et al. (2016), o treinamento intensivo de redes profundas para Visão Computacional e modelos de PLN (Vajjala et al., 2020) demanda alto paralelismo em clusters HPC ou nuvem com GPUs; já a inferência próxima ao sensor em ambientes IoT com conectividade instável e restrição de latência é viabilizada por Edge AI/TinyML mediante modelos compactos e comprimidos.",
+        "incorretas": {
+          "B": {
+            "tipo_erro": "Inversão HPC vs. Edge AI",
+            "explicacao": "Microcontroladores TinyML possuem memória e energia severamente limitadas para treinamento distribuído de redes profundas, tarefa própria de clusters HPC/GPUs."
+          },
+          "C": {
+            "tipo_erro": "Falha de Arquitetura de Rede e Latência",
+            "explicacao": "Enviar vídeo bruto contínuo para inferência síncrona remota sob conectividade rural intermitente eleva o consumo de banda e inviabiliza respostas imediatas em campo."
+          },
+          "D": {
+            "tipo_erro": "Subdimensionamento de Treino e Inviabilidade Embarcada",
+            "explicacao": "Modelos profundos exigem aceleração matricial (GPUs/TPUs) no treinamento, enquanto nós IoT de baixa memória requerem compressão (como quantização ou poda), e não pesos em FP64."
+          },
+          "E": {
+            "tipo_erro": "Incompatibilidade Temporal e Troca de Domínio",
+            "explicacao": "Processamento mensal offline não atende à detecção imediata de estresse biológico, e laudos textuais pertencem ao escopo de PLN, não sendo substituídos por Visão Computacional."
+          }
+        }
+      },
+      "fato_ancora": "Treinamento intensivo de modelos de Visão Computacional e PLN concentra-se em HPC/nuvem com GPUs, enquanto Edge AI/TinyML executa inferência compacta e de baixa latência próxima ao sensor IoT, reduzindo dependência de rede."
+    },
+    {
+      "id": "Q013",
+      "numero": 13,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 2,
+      "ponto_titulo": "Desenvolvimento de produtos e serviços baseados em Inteligência Artificial",
+      "subassuntos": [
+        "2.1",
+        "2.3",
+        "2.9"
+      ],
+      "transversal": "T2",
+      "prioridade": "Crítica",
+      "ipp": 91,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Análise de Assertivas",
+      "fontes_ancora": [
+        "Huyen (2024)",
+        "Huyen (2025)",
+        "Géron (2021)",
+        "Amershi et al. (2019)"
+      ],
+      "enunciado": "Uma empresa de tecnologia planeja lançar um serviço inteligente para previsão de demanda e análise de risco contratual para pequenas empresas. Considerando o ciclo de vida iterativo de produtos de IA, os critérios de decisão entre construir internamente ou contratar APIs (build vs. buy) e a prevenção de vazamento de dados (data leakage), analise as assertivas a seguir:\n\nI. Antes de investir em arquiteturas complexas, a equipe deve validar a viabilidade técnica e econômica do problema, verificando se uma heurística simples ou o consumo inicial de APIs pré-treinadas (buy) atende aos requisitos com menor custo e prazo.\nII. Na análise build vs. buy, desenvolver e manter modelos proprietários (build) torna-se mais justificável quando o componente integra a vantagem competitiva central do negócio, depende de dados exclusivos ou impõe restrições severas de latência e privacidade.\nIII. Em bases históricas cronológicas de contratos, aplicar divisão aleatória simples (random split) e ajustar normalizadores e imputadores sobre todo o conjunto antes da partição garante consistência estatística sem introduzir vazamento de dados.\nIV. Incluir na engenharia de atributos variáveis geradas apenas após o desfecho do evento-alvo (como multas aplicadas posteriormente ao vencimento) provoca vazamento temporal (target leakage), inflando métricas de teste e falhando em produção.\n\nÉ correto apenas o que se afirma em:",
+      "alternativas": {
+        "A": "I e III.",
+        "B": "II e III.",
+        "C": "I, III e IV.",
+        "D": "I, II e IV.",
+        "E": "II, III e IV."
+      },
+      "gabarito": "D",
+      "comentario": {
+        "correta": "A alternativa D está correta porque apenas I, II e IV são verdadeiras. Conforme Huyen (2024, 2025), o ciclo iterativo de produtos de IA começa pela viabilidade de negócio e por baselines simples ou consumo de APIs (buy) antes de construir soluções customizadas (I); o investimento em modelos próprios (build) justifica-se por diferenciação competitiva, dados proprietários ou requisitos críticos de privacidade e latência (II); e atributos coletados após o evento-alvo causam target leakage (IV).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (III) e Omissão de II e IV",
+            "explicacao": "A assertiva III é falsa porque partição aleatória em dados cronológicos e ajuste de pré-processamento antes do split geram vazamento de dados (Géron, 2021; Huyen, 2024)."
+          },
+          "B": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (III) e Omissão de I e IV",
+            "explicacao": "Omite as assertivas corretas I e IV e valida III, que viola as regras básicas de partição temporal e isolamento do conjunto de treino."
+          },
+          "C": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (III) e Omissão de II",
+            "explicacao": "Embora I e IV estejam corretas, III introduz data leakage ao ajustar normalizadores e imputadores no conjunto completo antes da divisão."
+          },
+          "E": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (III) e Omissão de I",
+            "explicacao": "Omite I e aceita III; transformações estatísticas devem ser ajustadas exclusivamente no treino e dados temporais exigem divisão cronológica."
+          }
+        }
+      },
+      "fato_ancora": "No ciclo de produto de IA (Huyen, 2024/2025), valida-se viabilidade antes de modelar (buy/baseline antes de build); e para evitar data leakage, pré-processamento ajusta-se só no treino, respeitando ordem temporal e disponibilidade real das features na inferência."
+    },
+    {
+      "id": "Q014",
+      "numero": 14,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 2,
+      "ponto_titulo": "Desenvolvimento de produtos e serviços baseados em Inteligência Artificial",
+      "subassuntos": [
+        "2.4",
+        "2.6",
+        "2.8"
+      ],
+      "transversal": "T1",
+      "prioridade": "Crítica",
+      "ipp": 91,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "NIST AI 600-1 (2024)",
+        "Huyen (2025)",
+        "Amershi et al. (2019 — Guidelines for Human-AI Interaction)"
+      ],
+      "enunciado": "Uma equipe projeta um assistente baseado em LLM para apoiar analistas na triagem de solicitações de reembolso acompanhadas de e-mails e anexos externos, podendo acionar ferramentas internas de consulta e pagamento. À luz dos princípios de UX/IHC para sistemas probabilísticos e do perfil de IA Generativa NIST AI 600-1 (2024), qual decisão de projeto é adequada?",
+      "alternativas": {
+        "A": "Ocultar sinais de incerteza para transmitir autoridade plena ao analista e autorizar o agente a efetuar pagamentos automaticamente sem etapa prévia de revisão.",
+        "B": "Confiar apenas em regras tradicionais de firewall e filtragem de SQL injection para bloquear instruções ocultas em anexos, removendo explicações da interface.",
+        "C": "Concatenar o texto bruto dos e-mails externos dentro das instruções de sistema sem delimitadores de confiança, substituindo a validação humana por execução silenciosa.",
+        "D": "Exigir saídas determinísticas isentas de qualquer erro antes do lançamento e impedir que o analista corrija sugestões na interface para não alterar o histórico.",
+        "E": "Exibir evidências e confiança calibrada com confirmação human-in-the-loop para ações críticas, isolar dados externos de instruções e impor menor privilégio às ferramentas."
+      },
+      "gabarito": "E",
+      "comentario": {
+        "correta": "A alternativa E está correta. Em IHC para sistemas probabilísticos (Amershi et al., 2019 — Guidelines for Human-AI Interaction; Huyen, 2025), a calibração da confiança do usuário depende de transparência sobre incerteza, rastreabilidade de evidências e supervisão human-in-the-loop em decisões de alto impacto. No plano de segurança (NIST AI 600-1, 2024), contra prompt injection indireto via e-mails e anexos externos, exige-se separação estrutural entre instruções confiáveis e conteúdo não confiável, além do princípio do menor privilégio e confirmação explícita na chamada de ferramentas sensíveis.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Calibração Inadequada e Automação Irrestrita",
+            "explicacao": "Ocultar incerteza induz excesso de confiança (overreliance) em saídas probabilísticas e delegar pagamentos irreversíveis sem supervisão humana amplia riscos financeiros e de sequestro por injeção."
+          },
+          "B": {
+            "tipo_erro": "Defesa de Borda Inadequada a Prompt Injection",
+            "explicacao": "Firewalls de rede e filtros de SQL injection não interpretam instruções semânticas maliciosas em linguagem natural embutidas em documentos recuperados pelo LLM (prompt injection indireto)."
+          },
+          "C": {
+            "tipo_erro": "Exposição Direta a Prompt Injection Indireto",
+            "explicacao": "Misturar conteúdo externo não confiável diretamente no bloco de instruções de sistema sem segregação facilita o sequestro de contexto e o acionamento indevido de ferramentas."
+          },
+          "D": {
+            "tipo_erro": "Expectativa Determinística Irreal e Bloqueio de Feedback",
+            "explicacao": "Modelos generativos são intrinsecamente estocásticos/probabilísticos e o design centrado no usuário requer mecanismos fáceis de revisão, correção e retorno contínuo."
+          }
+        }
+      },
+      "fato_ancora": "Produtos com LLMs (NIST AI 600-1; Huyen, 2025) devem calibrar a confiança com evidências e human-in-the-loop em ações críticas, segregando dados externos de instruções de sistema e restringindo privilégios de tool use contra prompt injection indireto."
+    },
+    {
+      "id": "Q015",
+      "numero": 15,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 3,
+      "ponto_titulo": "Transformação digital e aplicações da Inteligência Artificial",
+      "subassuntos": [
+        "3.3"
+      ],
+      "transversal": "T4",
+      "prioridade": "Crítica",
+      "ipp": 89,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Regulamento (UE) 2024/1689 (EU AI Act)",
+        "Lei nº 13.709/2018 (LGPD)",
+        "Buolamwini & Gebru (2018)",
+        "Mitchell et al. (2019)",
+        "Barocas, Hardt & Narayanan (2023)"
+      ],
+      "enunciado": "Uma rede hospitalar pública estuda implantar um sistema de Visão Computacional para triagem automatizada de exames de retinografia visando priorizar atendimentos oftalmológicos. Considerando os requisitos técnicos, clínicos, éticos e regulatórios aplicáveis à IA na Saúde (LGPD e Regulamento UE 2024/1689), a exigência indispensável para sua adoção responsável consiste em:",
+      "alternativas": {
+        "A": "Realizar validação clínica externa desagregada por subgrupos populacionais, manter supervisão médica típica de alto risco e aplicar salvaguardas da LGPD a dados sensíveis de saúde.",
+        "B": "Aprovar o uso assistencial com base apenas na acurácia global obtida em banco estrangeiro retrospectivo, dispensando avaliação médica quando o escore superar noventa por cento.",
+        "C": "Enquadrar a triagem médica como sistema de risco mínimo no Regulamento (UE) 2024/1689 e processar exames identificados em nuvem pública sem Relatório de Impacto (RIPD).",
+        "D": "Considerar suficiente apagar o nome do paciente no arquivo de imagem, mantendo identificador hospitalar e metadados clínicos completos, para afastar a incidência da LGPD.",
+        "E": "Excluir atributos demográficos do prontuário para garantir equidade automática e suprimir mapas de saliência visual na interface para não influenciar a decisão do médico."
+      },
+      "gabarito": "A",
+      "comentario": {
+        "correta": "A alternativa A está correta. Sistemas de apoio diagnóstico e triagem clínica são enquadrados como de alto risco no Regulamento (UE) 2024/1689 (em vigor desde agosto/2024), demandando validação clínica rigorosa no contexto de uso e avaliação desagregada por subgrupos demográficos para evitar disparidades de desempenho (Buolamwini & Gebru, 2018; Mitchell et al., 2019), supervisão humana efetiva (human-in-the-loop) e conformidade estrita com a LGPD (Lei nº 13.709/2018), pois dados referentes à saúde são dados pessoais sensíveis.",
+        "incorretas": {
+          "B": {
+            "tipo_erro": "Validação Insuficiente e Automação Clínica Sem Supervisão",
+            "explicacao": "Acurácia global retrospectiva de outra população pode mascarar queda severa de sensibilidade em subgrupos locais (dataset shift), e escore de confiança não substitui supervisão médica."
+          },
+          "C": {
+            "tipo_erro": "Erro de Classificação de Risco e Violação da LGPD",
+            "explicacao": "Aplicações médicas críticas não são de risco mínimo no EU AI Act, e o tratamento em larga escala de dados sensíveis de saúde demanda segurança, governança e Relatório de Impacto à Proteção de Dados (RIPD)."
+          },
+          "D": {
+            "tipo_erro": "Confusão entre Pseudonimização e Anonimização na LGPD",
+            "explicacao": "Manter identificador hospitalar e metadados permite reidentificação com esforços razoáveis (LGPD, Art. 12), configurando dado pessoal sensível sujeito à lei, não dado anonimizado."
+          },
+          "E": {
+            "tipo_erro": "Falácia de Fairness through Unawareness e Omissão de Transparência",
+            "explicacao": "Remover idade ou sexo não garante equidade devido a proxies e diferenças clínicas reais (Barocas et al., 2023), além de impedir auditoria de disparidades; tampouco se deve privar o médico de explicabilidade."
+          }
+        }
+      },
+      "fato_ancora": "Na Saúde, sistemas de triagem e diagnóstico por IA são de alto risco (EU AI Act, Reg. UE 2024/1689), exigindo validação clínica desagregada por subgrupos, supervisão médica humana e proteção rigorosa de dados sensíveis sob a LGPD."
+    },
+    {
+      "id": "Q016",
+      "numero": 16,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 3,
+      "ponto_titulo": "Transformação digital e aplicações da Inteligência Artificial",
+      "subassuntos": [
+        "3.4"
+      ],
+      "transversal": "T4",
+      "prioridade": "Crítica",
+      "ipp": 89,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Asserção-Razão",
+      "fontes_ancora": [
+        "Regulamento (UE) 2024/1689 (EU AI Act)",
+        "Lei nº 13.709/2018 (LGPD)",
+        "Barocas, Hardt & Narayanan (2023)",
+        "Coeckelbergh (2024)"
+      ],
+      "enunciado": "Uma instituição pública de Educação Profissional e Tecnológica (EPT) adota painéis de learning analytics para detecção precoce de evasão e define diretrizes sobre o uso de IA generativa nas atividades avaliativas. Avalie as asserções a seguir e a relação proposta entre elas:\n\nI. O emprego responsável de learning analytics na EPT utiliza alertas preditivos de risco de evasão como suporte para mediação pedagógica e acolhimento precoce ao estudante, priorizando avaliações processuais e autênticas em vez de aplicar sanções disciplinares baseadas exclusivamente em detectores automáticos de texto gerado por IA.\n\nPORQUE\n\nII. Detectores comerciais de conteúdo sintético apresentam taxas de falsos positivos estatisticamente nulas entre estudantes de diferentes perfis linguísticos, ao passo que sistemas educacionais de avaliação e previsão de desempenho são classificados como de risco mínimo pelo Regulamento (UE) 2024/1689, dispensando transparência e supervisão humana.\n\nA respeito dessas asserções, assinale a opção correta:",
+      "alternativas": {
+        "A": "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "B": "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "C": "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "D": "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "E": "As asserções I e II são proposições falsas."
+      },
+      "gabarito": "C",
+      "comentario": {
+        "correta": "A alternativa C está correta porque a asserção I é verdadeira e a asserção II é falsa. Na asserção I, o uso ético e pedagógico de learning analytics apoia intervenções proativas de docentes e equipes de acompanhamento sem rotular deterministicamente o estudante, enquanto a integridade acadêmica frente à IA generativa demanda avaliações autênticas e processuais (como defesas orais, portfólios e acompanhamento contínuo), evitando punições fundamentadas apenas em detectores probabilísticos. Já a asserção II é duplamente falsa: detectores de texto por IA possuem taxas relevantes de falsos positivos e vieses linguísticos, e sistemas de IA destinados à avaliação e acesso educacional/profissional são enquadrados como de alto risco no Regulamento (UE) 2024/1689, exigindo transparência, governança de dados e supervisão humana.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Aceitação de Asserção Falsa (II)",
+            "explicacao": "A asserção II incorre em erro técnico ao afirmar que detectores de IA têm falsos positivos nulos e em erro normativo ao classificar avaliação educacional como risco mínimo no EU AI Act."
+          },
+          "B": {
+            "tipo_erro": "Aceitação de Asserção Falsa (II)",
+            "explicacao": "Embora reconheça ausência de nexo causal, considera erroneamente verdadeira a asserção II, que contraria evidências sobre falsos positivos em detectores e a categoria de alto risco do EU AI Act."
+          },
+          "D": {
+            "tipo_erro": "Inversão dos Valores Lógicos das Asserções",
+            "explicacao": "A asserção I sintetiza a boa prática pedagógica e ética em EPT, enquanto a asserção II apresenta premissas técnicas e jurídicas falsas."
+          },
+          "E": {
+            "tipo_erro": "Rejeição Indevida da Asserção I",
+            "explicacao": "A asserção I é verdadeira ao alinhar learning analytics à mediação pedagógica inclusiva e ao recomendar avaliações processuais autênticas para integridade acadêmica."
+          }
+        }
+      },
+      "fato_ancora": "Na Educação, sistemas de IA para avaliação e trajetória discente são de alto risco (EU AI Act, Reg. UE 2024/1689): learning analytics deve subsidiar mediação pedagógica acolhedora, e detectores de texto por IA não servem como prova única por apresentarem falsos positivos."
+    },
+    {
+      "id": "Q017",
+      "numero": 17,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 4,
+      "ponto_titulo": "Concepção, arquitetura e desenvolvimento de soluções baseadas em Inteligência Artificial",
+      "subassuntos": [
+        "4.1",
+        "4.2",
+        "4.5"
+      ],
+      "transversal": "T2",
+      "prioridade": "Crítica",
+      "ipp": 95,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2024)",
+        "Sculley et al. (2015)",
+        "Géron (2021)"
+      ],
+      "enunciado": "Uma plataforma de mobilidade opera dois fluxos analíticos: (1) atualização noturna de perfis de demanda por região via Gradient Boosting sobre históricos agregados; e (2) precificação dinâmica em tempo real (< 80 ms) combinando atributos históricos com eventos de GPS em streaming via rede neural profunda. Para evitar training-serving skew e assegurar tolerância a falhas sob sobrecarga, a arquitetura deve:",
+      "alternativas": {
+        "A": "Executar ambos os fluxos em inferência batch noturna por maior throughput e manter códigos distintos de cálculo de variáveis entre treino e serviço para isolar dependências.",
+        "B": "Unificar os fluxos em inferência síncrona por evento sem feature store compartilhada e remover mecanismos de fallback para que toda requisição aguarde a rede profunda.",
+        "C": "Calcular os atributos de GPS em streaming apenas por consultas SQL noturnas em data warehouse analítico e servir a rede profunda diretamente a partir de leituras em disco.",
+        "D": "Separar batch para atualização noturna e streaming em tempo real para precificação, adotar feature store com consistência offline/online e usar circuit breaker com fallback leve.",
+        "E": "Substituir a feature store tabular por um banco vetorial de documentos e disparar o retreinamento síncrono da rede profunda em produção sempre que ocorrer timeout."
+      },
+      "gabarito": "D",
+      "comentario": {
+        "correta": "A alternativa D está correta. Conforme Huyen (2024), modelos de atualização periódica sem requisito imediato de latência (como segmentação noturna com Gradient Boosting) beneficiam-se de inferência batch (menor custo e maior throughput), enquanto precificação em tempo real sobre eventos contínuos requer inferência online sobre streaming. O uso de uma feature store unificada assegura que as mesmas definições de atributos sirvam ao treino (offline) e à inferência (online), mitigando training-serving skew (Sculley et al., 2015), e o padrão circuit breaker com fallback para heurística ou baseline garante disponibilidade sob picos.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inadequação de Latência e Causa de Training-Serving Skew",
+            "explicacao": "Inferência batch noturna não atende a eventos de GPS em tempo real (< 80 ms), e duplicar códigos de transformação entre treino e produção é fonte clássica de training-serving skew."
+          },
+          "B": {
+            "tipo_erro": "Risco de Cascata e Ausência de Degradação Graciosa",
+            "explicacao": "Remover fallback e feature store compartilhada expõe o serviço a indisponibilidade em cadeia sob picos de carga e inconsistência entre variáveis de treino e inferência."
+          },
+          "C": {
+            "tipo_erro": "Gargalo de Latência em Armazenamento Analítico",
+            "explicacao": "Consultas SQL noturnas em data warehouse offline têm latência incompatível com eventos de streaming em tempo real, que demandam armazenamento online de baixa latência."
+          },
+          "E": {
+            "tipo_erro": "Inadequação Estrutural e Falha Operacional",
+            "explicacao": "Bancos vetoriais indexam embeddings para busca semântica, não substituindo feature stores estruturadas por entidade e timestamp; ademais, retreinar em tempo de requisição agrava timeouts."
+          }
+        }
+      },
+      "fato_ancora": "Combine inferência batch (alta vazão periódica) e online/streaming (baixa latência) segundo o SLA do caso de uso, empregando feature store offline/online contra training-serving skew e circuit breaker com fallback para resiliência."
+    },
+    {
+      "id": "Q018",
+      "numero": 18,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 4,
+      "ponto_titulo": "Concepção, arquitetura e desenvolvimento de soluções baseadas em Inteligência Artificial",
+      "subassuntos": [
+        "4.4",
+        "4.5",
+        "4.7"
+      ],
+      "transversal": "T1",
+      "prioridade": "Crítica",
+      "ipp": 95,
+      "dificuldade": "Muito Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2025)",
+        "Lewis et al. (2020)",
+        "Tunstall et al. (2022)",
+        "Vajjala et al. (2020)"
+      ],
+      "enunciado": "Um sistema de suporte técnico desenvolvido em Python e Hugging Face/PyTorch atende dúvidas que combinam códigos alfanuméricos exatos de peças, manuais conceituais extensos e consulta dinâmica ao estoque via ferramentas externas (tool use). Após observar falhas do RAG inicial baseado apenas em fatiamento fixo e busca vetorial densa, a evolução arquitetural mais eficaz consiste em:",
+      "alternativas": {
+        "A": "Reduzir os trechos a janelas fixas de 50 caracteres sem respeitar fronteiras semânticas e aumentar a temperatura de decodificação para compensar códigos não recuperados.",
+        "B": "Manter apenas busca vetorial densa por cosseno para códigos exatos de peças e permitir que o agente invoque chamadas externas em laço ilimitado sem validar parâmetros.",
+        "C": "Eliminar o índice documental híbrido e executar fine-tuning semanal para memorizar os saldos vivos de estoque nos pesos do modelo, dispensando esquemas tipados nas ferramentas.",
+        "D": "Executar um modelo cross-encoder diretamente sobre milhões de documentos brutos a cada consulta sem pré-filtragem e descartar índices léxicos BM25 no texto técnico.",
+        "E": "Adotar chunking semântico-estrutural, busca híbrida (BM25 léxico + vetorial densa) com reranking por cross-encoder e tool use com validação de esquema e limite de iterações."
+      },
+      "gabarito": "E",
+      "comentario": {
+        "correta": "A alternativa E está correta. Conforme Huyen (2025) e Lewis et al. (2020), preservar fronteiras semânticas e estruturais no chunking evita fragmentar contexto técnico; combinar recuperação léxica (BM25, essencial para códigos alfanuméricos exatos e termos raros) com busca vetorial densa (captura semântica via embeddings) em busca híbrida melhora a revocação, enquanto o reranking em segundo estágio por cross-encoder (Tunstall et al., 2022) refina a precisão dos trechos no topo. Na orquestração de agentes, validação tipada de esquema (JSON/Pydantic) e limite máximo de passos previnem loops infinitos e falhas de invocação.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Fragmentação Excessiva e Aumento de Alucinação",
+            "explicacao": "Janelas de 50 caracteres quebram contexto técnico e códigos, enquanto elevar a temperatura aumenta a aleatoriedade e o risco de inventar códigos inexistentes."
+          },
+          "B": {
+            "tipo_erro": "Limitação de Busca Densa e Risco em Orquestração",
+            "explicacao": "Embeddings densos frequentemente falham em correspondência exata de identificadores alfanuméricos raros; além disso, agentes sem limite de iterações nem validação de esquema ficam vulneráveis a laços infinitos."
+          },
+          "C": {
+            "tipo_erro": "Uso Inadequado de Fine-Tuning para Estado Dinâmico",
+            "explicacao": "Saldos dinâmicos de estoque em tempo real não devem ser gravados nos pesos via fine-tuning semanal, mas consultados via tool use ou recuperação externa."
+          },
+          "D": {
+            "tipo_erro": "Inviabilidade Computacional de Cross-Encoder em Primeiro Estágio",
+            "explicacao": "Cross-encoders processam consulta e documento conjuntamente e têm custo inviável sobre milhões de textos sem pré-recuperação rápida (bi-encoder/BM25); descartar BM25 prejudica códigos exatos."
+          }
+        }
+      },
+      "fato_ancora": "Em RAG avançado (Huyen, 2025), chunking estrutural preserva contexto, busca híbrida (BM25 + embeddings) une precisão léxica e semântica, cross-encoder faz reranking sobre os candidatos de topo, e tool use requer esquemas tipados e limites de iteração."
+    },
+    {
+      "id": "Q019",
+      "numero": 19,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 10,
+      "ponto_titulo": "Projetos integradores em Inteligência Artificial",
+      "subassuntos": [
+        "10.2",
+        "10.4"
+      ],
+      "transversal": "T3",
+      "prioridade": "Crítica",
+      "ipp": 94,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Análise de Assertivas",
+      "fontes_ancora": [
+        "Bender (2014)",
+        "Bacich & Moran (2018)",
+        "Resolução CNE/CP nº 1/2021",
+        "Resolução CNE/CES nº 7/2018"
+      ],
+      "enunciado": "Ao conceber e coordenar Projetos Integradores em Inteligência Artificial articulados a demandas reais do setor produtivo e da administração pública em diferentes níveis formativos (educação profissional técnica e educação superior/tecnológica), um docente EBTT deve orientar a estruturação pedagógica e institucional da proposta. Analise as assertivas a seguir:\n\nI. O projeto deve articular múltiplos componentes curriculares em torno de uma questão motriz autêntica e da construção de um artefato validado, calibrando a complexidade técnica e o escopo das entregas ao nível formativo da turma.\nII. A aproximação com empresas ou órgãos públicos exige enquadramento pedagógico prévio com objetivos de aprendizagem, marcos de acompanhamento e mentoria docente, evitando reduzir os estudantes a força de trabalho operacional sem intencionalidade formativa.\nIII. Para preservar uniformidade avaliativa e evitar retrabalho, recomenda-se confinar o Projeto Integrador a uma única disciplina teórica isolada ao final do curso, operando exclusivamente com dados sintéticos sem interlocução externa.\nIV. Na Educação Profissional Técnica de Nível Médio (EPT), projetos integradores voltados à administração pública dispensam planejamento interdisciplinar e mediação docente contínua, bastando a entrega de código executável sem documentação.\n\nÉ correto apenas o que se afirma em:",
+      "alternativas": {
+        "A": "I e III.",
+        "B": "I e II.",
+        "C": "II e IV.",
+        "D": "I, II e III.",
+        "E": "II, III e IV."
+      },
+      "gabarito": "B",
+      "comentario": {
+        "correta": "A alternativa B está correta porque apenas as assertivas I e II são verdadeiras. Conforme Bender (2014) e Bacich & Moran (2018), Projetos Integradores fundamentados em Aprendizagem Baseada em Projetos superam a fragmentação disciplinar ao articular saberes teóricos e práticos diante de um problema real, ajustando profundidade e entregáveis ao nível formativo (técnico EPT ou superior/tecnológico) e garantindo, nas parcerias externas, centralidade educativa, acompanhamento docente e protagonismo discente (Res. CNE/CP nº 1/2021; Res. CNE/CES nº 7/2018).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (III) e Omissão de II",
+            "explicacao": "A assertiva III é falsa porque confinar o projeto a uma disciplina teórica isolada com dados sintéticos nega a interdisciplinaridade e a conexão real com setor produtivo e sociedade."
+          },
+          "C": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (IV) e Omissão de I",
+            "explicacao": "A assertiva IV é falsa porque a EPT exige integração curricular, mediação docente estruturada e rigor documental nas entregas técnicas."
+          },
+          "D": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (III)",
+            "explicacao": "Embora I e II estejam corretas, III contraria os princípios essenciais de integração curricular e articulação teoria-prática da ABP."
+          },
+          "E": {
+            "tipo_erro": "Inclusão das Assertivas Falsas (III e IV) e Omissão de I",
+            "explicacao": "Omite a assertiva verdadeira I e valida tanto o isolamento disciplinar de III quanto a dispensa de mediação e documentação na EPT em IV."
+          }
+        }
+      },
+      "fato_ancora": "Projetos Integradores articulam interdisciplinaridade e prática diante de demandas reais, calibrando o escopo ao nível formativo (EPT ou superior) e subordinando parcerias externas à intencionalidade pedagógica e à mentoria docente."
+    },
+    {
+      "id": "Q020",
+      "numero": 20,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 10,
+      "ponto_titulo": "Projetos integradores em Inteligência Artificial",
+      "subassuntos": [
+        "10.5",
+        "10.8"
+      ],
+      "transversal": "T7",
+      "prioridade": "Crítica",
+      "ipp": 94,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Gebru et al. (2021 — Datasheets for Datasets)",
+        "Mitchell et al. (2019 — Model Cards)",
+        "Lei nº 13.709/2018 (LGPD)",
+        "Bender (2014)"
+      ],
+      "enunciado": "Ao orientar equipes discentes em um Projeto Integrador de IA que analisa registros operacionais de uma autarquia municipal de saneamento para prever vazamentos na rede hídrica, o docente precisa prevenir o comportamento de carona (free-riding), garantir reprodutibilidade técnica, proteger dados sob a LGPD e conduzir a defesa pública com entrega útil ao parceiro. Qual conduta atende integralmente a esses requisitos?",
+      "alternativas": {
+        "A": "Atribuir nota única indistinta ao grupo pela acurácia final sem aferir contribuições individuais e publicar os registros brutos da autarquia em repositório público aberto.",
+        "B": "Dispensar termos de confidencialidade e anonimização por tratar-se de exercício acadêmico e avaliar a defesa apenas por apresentação oral, sem versionamento reproduzível.",
+        "C": "Formalizar termo de uso e anonimização sob a LGPD, exigir versionamento e documentação (Datasheets e Model Cards), aferir autoria com pares/commits e realizar defesa com entrega.",
+        "D": "Autorizar o envio dos registros operacionais identificados a APIs externas abertas para acelerar prototipagem e suprimir avaliação entre pares para evitar conflitos internos.",
+        "E": "Encerrar a disciplina com ensaio teórico individual sem protótipo executável nem registro de dependências, substituindo a defesa perante o parceiro pela entrega de slides conceituais."
+      },
+      "gabarito": "C",
+      "comentario": {
+        "correta": "A alternativa C está correta. Na condução de Projetos Integradores com parceiros externos, a governança de dados exige termos de compromisso, definição de propriedade intelectual e anonimização/conformidade com a LGPD (Lei nº 13.709/2018). A reprodutibilidade técnico-científica apoia-se em ambientes versionados e documentação padronizada como Datasheets for Datasets (Gebru et al., 2021) e Model Cards (Mitchell et al., 2019). Para mitigar free-riding, combinam-se rubricas individuais, histórico de commits/portfólio e avaliação entre pares, culminando na defesa em banca e transferência estruturada ao parceiro (Bender, 2014).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Omissão contra Free-Riding e Vazamento Público de Dados",
+            "explicacao": "Nota única sem verificação individual favorece o free-riding, e expor dados operacionais brutos de parceiro público em repositório aberto viola sigilo contratual e princípios da LGPD."
+          },
+          "B": {
+            "tipo_erro": "Dispensa Indevida da LGPD e Ausência de Reprodutibilidade",
+            "explicacao": "Projetos acadêmicos que tratam dados reais de parceiros não estão isentos de termos de responsabilidade e anonimização, tampouco podem prescindir de código e ambiente reproduzíveis."
+          },
+          "D": {
+            "tipo_erro": "Exposição a APIs Terceiras e Falha Avaliativa",
+            "explicacao": "Submeter dados identificados a APIs públicas externas gera risco jurídico grave sob a LGPD, e eliminar avaliação entre pares e acompanhamento de autoria enfraquece o controle de participação."
+          },
+          "E": {
+            "tipo_erro": "Descaracterização do Artefato Validado em ABP",
+            "explicacao": "Na Aprendizagem Baseada em Projetos (Bender, 2014), o ciclo técnico exige protótipo validado, documentação reproduzível e defesa pública conectada à entrega ao parceiro."
+          }
+        }
+      },
+      "fato_ancora": "Projetos Integradores com dados reais exigem termos de uso/PI e anonimização sob a LGPD, documentação reproduzível (Datasheets for Datasets e Model Cards), controle de autoria contra free-riding (rubricas, commits e pares) e defesa com entrega útil ao parceiro."
+    },
+    {
+      "id": "Q021",
+      "numero": 21,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 5,
+      "ponto_titulo": "Gestão da inovação e ecossistemas de inovação",
+      "subassuntos": [
+        "5.1",
+        "5.4",
+        "5.6"
+      ],
+      "transversal": "T5",
+      "prioridade": "Média-Alta",
+      "ipp": 67,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Christensen (1997)",
+        "Tidd & Bessant (2015)",
+        "Escala TRL (ISO 16290)"
+      ],
+      "enunciado": "Um núcleo de pesquisa aplicada em IA integrado a um parque tecnológico avalia seu portfólio de projetos: (i) ajustes de precisão em um motor de busca corporativo já comercializado e (ii) um protótipo de visão computacional de baixo custo para triagem oftalmológica em unidades básicas de saúde hoje desassistidas, validado apenas em laboratório (TRL 4). À luz de Christensen (1997), Tidd & Bessant (2015) e da escala TRL, como o núcleo deve classificar e gerir esse portfólio?",
+      "alternativas": {
+        "A": "Classificar o protótipo de baixo custo como inovação incremental por usar hardware acessível, mantendo-o no mesmo fluxo operacional de curto prazo do motor de busca comercial.",
+        "B": "Definir inovação disruptiva como qualquer solução de IA com arquitetura neural de alto custo computacional e liberá-la do controle Stage-Gate para ir direto ao TRL 9.",
+        "C": "Reconhecer o caráter incremental dos ajustes no buscador e o potencial disruptivo da triagem acessível, usando portfólio balanceado e portões Stage-Gate até o TRL 6–9.",
+        "D": "Concentrar 100% do portfólio em melhorias incrementais no buscador, pois Tidd & Bessant demonstram que tecnologias em TRL 4 já atingiram operação comercial em ambiente real.",
+        "E": "Tratar a inovação radical como melhoria contínua de processos existentes sem incerteza tecnológica, dispensando critérios de passagem entre estágios do funil de inovação."
+      },
+      "gabarito": "C",
+      "comentario": {
+        "correta": "A alternativa C está correta. Conforme Christensen (1997), a inovação disruptiva tipicamente emerge atendendo segmentos negligenciados com soluções inicialmente mais simples e acessíveis, podendo evoluir até transformar o mercado, ao passo que melhorias contínuas em produtos consolidados são incrementais. Para equilibrar risco e retorno, Tidd & Bessant (2015) recomendam gestão balanceada de portfólio e funil com pontos de decisão (Stage-Gate), conduzindo o protótipo laboratorial (TRL 4) por validação em ambiente relevante e operacional (TRL 5–9).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Erro Taxonômico (Incremental vs. Disruptiva)",
+            "explicacao": "Uma solução acessível voltada a público desassistido possui dinâmica potencialmente disruptiva (Christensen, 1997), não meramente incremental, e o estágio TRL 4 exige validação progressiva distinta da manutenção comercial."
+          },
+          "B": {
+            "tipo_erro": "Mito sobre Inovação Disruptiva e Salto de TRL",
+            "explicacao": "Christensen (1997) alerta que disruptiva não equivale a tecnologia cara e sofisticada de topo de mercado; além disso, saltar diretamente de TRL 4 (laboratório) para TRL 9 (operação comercial) sem Stage-Gate eleva drasticamente o risco de falha."
+          },
+          "D": {
+            "tipo_erro": "Desequilíbrio de Portfólio e Erro na Escala TRL",
+            "explicacao": "Tidd & Bessant (2015) defendem balancear projetos incrementais e mais arriscados no portfólio; ademais, TRL 4 corresponde à validação em ambiente laboratorial, não à operação comercial (TRL 8–9)."
+          },
+          "E": {
+            "tipo_erro": "Inversão Conceitual (Radical vs. Incremental)",
+            "explicacao": "Melhoria contínua sem ruptura caracteriza inovação incremental; inovações radicais envolvem alta incerteza tecnológica e mercadológica, exigindo critérios de seleção e avaliação no funil Stage-Gate."
+          }
+        }
+      },
+      "fato_ancora": "Na teoria de Christensen (1997), inovação disruptiva nasce frequentemente em segmentos desassistidos com soluções mais simples/acessíveis; na gestão de portfólio (Tidd & Bessant, 2015), equilibra-se risco incremental e exploratório com Stage-Gate ao longo dos níveis TRL 1–9."
+    },
+    {
+      "id": "Q022",
+      "numero": 22,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 5,
+      "ponto_titulo": "Gestão da inovação e ecossistemas de inovação",
+      "subassuntos": [
+        "5.2",
+        "5.5",
+        "5.7"
+      ],
+      "transversal": "T5",
+      "prioridade": "Média-Alta",
+      "ipp": 67,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Análise de Assertivas",
+      "fontes_ancora": [
+        "Lei nº 10.973/2004 (alterada pela Lei nº 13.243/2016)",
+        "Decreto nº 9.283/2018 (Marco Legal de CT&I)"
+      ],
+      "enunciado": "Uma universidade pública integrada a um parque tecnológico e a uma incubadora de empresas estrutura parcerias de P&D&I em Inteligência Artificial com o setor produtivo e órgãos governamentais, utilizando residências tecnológicas e os instrumentos do Marco Legal de CT&I (Lei nº 10.973/2004, alterada pela Lei nº 13.243/2016, e Decreto nº 9.283/2018). Analise as assertivas a seguir:\n\nI. A encomenda tecnológica (ETEC) permite à Administração Pública contratar diretamente, com dispensa de licitação, ICTs ou empresas para desenvolver soluções de IA envolvendo risco tecnológico, admitindo remuneração adicional associada a metas de desempenho.\nII. O compartilhamento de laboratórios, equipamentos e capital intelectual de uma ICT pública com empresas e startups incubadas é autorizado pelo Marco Legal de CT&I mediante instrumento jurídico específico, desde que não interfira nas atividades ordinárias de ensino e pesquisa.\nIII. A subvenção econômica prevista no Marco Legal de CT&I consiste na aplicação de recursos públicos não reembolsáveis diretamente em empresas para custear projetos de pesquisa, desenvolvimento e inovação.\nIV. Por força do Decreto nº 9.283/2018, parques tecnológicos e incubadoras vinculados a ICTs públicas são proibidos de operar residências tecnológicas com empresas privadas, restringindo o fomento empresarial a empréstimos bancários reembolsáveis.\n\nÉ correto apenas o que se afirma em:",
+      "alternativas": {
+        "A": "I e II.",
+        "B": "II e IV.",
+        "C": "I, III e IV.",
+        "D": "II, III e IV.",
+        "E": "I, II e III."
+      },
+      "gabarito": "E",
+      "comentario": {
+        "correta": "A alternativa E está correta porque as assertivas I, II e III correspondem exatamente aos instrumentos do Marco Legal de CT&I (Lei nº 10.973/2004 e Decreto nº 9.283/2018): a ETEC viabiliza contratação direta com risco tecnológico e possibilidade de bônus/remuneração por desempenho; o compartilhamento de infraestrutura e laboratórios da ICT exige ajuste formal sem prejuízo às atividades finalísticas de ensino e pesquisa; e a subvenção econômica direciona recursos públicos não reembolsáveis a empresas inovadoras.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Omissão de Assertiva Verdadeira (III)",
+            "explicacao": "Deixa de incluir a assertiva III, que descreve corretamente o instrumento da subvenção econômica não reembolsável para projetos empresariais de P&D&I."
+          },
+          "B": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (IV) e Omissão de I e III",
+            "explicacao": "A assertiva IV é falsa porque o Marco Legal de CT&I estimula expressamente parques, incubadoras, residências e ambientes promotores da inovação, bem como fomento não reembolsável."
+          },
+          "C": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (IV) e Omissão de II",
+            "explicacao": "Omite a assertiva verdadeira II sobre compartilhamento de laboratórios e valida a falsa proibição descrita em IV."
+          },
+          "D": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (IV) e Omissão de I",
+            "explicacao": "Omite a assertiva verdadeira I sobre encomenda tecnológica e inclui IV, que contraria os objetivos de cooperação do Decreto nº 9.283/2018."
+          }
+        }
+      },
+      "fato_ancora": "O Marco Legal de CT&I (Lei nº 10.973/2004 e Decreto nº 9.283/2018) fortalece ecossistemas de inovação via encomenda tecnológica (dispensa com risco tecnológico), compartilhamento formal de laboratórios sem prejudicar ensino/pesquisa e subvenção econômica não reembolsável."
+    },
+    {
+      "id": "Q023",
+      "numero": 23,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 6,
+      "ponto_titulo": "Metodologias ágeis para desenvolvimento de projetos de inovação",
+      "subassuntos": [
+        "6.3",
+        "6.5"
+      ],
+      "transversal": "T2",
+      "prioridade": "Altíssima",
+      "ipp": 82,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Anderson (2010 — Kanban)"
+      ],
+      "enunciado": "Uma equipe de ciência de dados e MLOps enfrenta acúmulo simultâneo de experimentos exploratórios em aberto, incidentes urgentes de modelos em produção e demandas regulatórias com prazo legal rígido. Para estabilizar o fluxo contínuo de entregas com base no método Kanban (Anderson, 2010), o líder técnico deve:",
+      "alternativas": {
+        "A": "Empurrar todas as demandas para a coluna de execução conforme chegam e ampliar o trabalho em progresso (WIP) para maximizar a ocupação individual dos cientistas de dados.",
+        "B": "Instituir sistema puxado com limites explícitos de WIP, medir Lead Time (pedido à entrega) e Cycle Time (execução) e adotar classes de serviço (como Expedite e Fixed Date).",
+        "C": "Converter o quadro Kanban em Sprints fixas de escopo imutável, definindo Cycle Time como a espera total na fila antes de o time iniciar o trabalho e Lead Time como a execução.",
+        "D": "Aplicar exclusivamente a classe de serviço Padrão (FIFO) para incidentes críticos em produção e eliminar políticas explícitas de fluxo para evitar burocracia no time de dados.",
+        "E": "Priorizar apenas o aumento da vazão bruta (Throughput) mantendo WIP ilimitado, pois a Lei de Little demonstra que elevar o WIP reduz proporcionalmente o Lead Time das entregas."
+      },
+      "gabarito": "B",
+      "comentario": {
+        "correta": "A alternativa B está correta. No método Kanban (Anderson, 2010), o fluxo puxado controlado por limites explícitos de WIP reduz trocas de contexto e filas internas. A distinção entre Lead Time (do pedido do cliente até a entrega final) e Cycle Time (do início efetivo da execução até a conclusão) orienta a previsibilidade, enquanto as classes de serviço (Expedite, Fixed Date, Standard e Intangible) gerenciam o custo de atraso de incidentes críticos e prazos regulatórios.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Sistema Empurrado e Sobrecarga de WIP",
+            "explicacao": "Empurrar demandas e elevar o WIP aumenta filas e trocas de contexto, degradando o fluxo e ampliando os tempos de entrega."
+          },
+          "C": {
+            "tipo_erro": "Confusão Kanban vs. Scrum e Inversão de Métricas",
+            "explicacao": "Kanban é fluxo contínuo sem obrigar Sprints de escopo imutável; além disso, Lead Time inclui espera + execução (do pedido à entrega), enquanto Cycle Time mede o tempo de execução ativa."
+          },
+          "D": {
+            "tipo_erro": "Uso Inadequado de Classes de Serviço",
+            "explicacao": "Incidentes críticos exigem a classe Expedite (não fila FIFO Padrão), e tornar as políticas de fluxo explícitas é princípio central do método Kanban (Anderson, 2010)."
+          },
+          "E": {
+            "tipo_erro": "Inversão da Lei de Little",
+            "explicacao": "Pela Lei de Little (Lead Time médio = WIP / Throughput), aumentar o WIP sem elevar proporcionalmente o Throughput aumenta — e não reduz — o Lead Time."
+          }
+        }
+      },
+      "fato_ancora": "O Kanban (Anderson, 2010) combina fluxo puxado, limites de WIP (Lei de Little), distinção entre Lead Time (pedido à entrega) e Cycle Time (execução ativa) e classes de serviço (Expedite, Fixed Date, Standard, Intangible)."
+    },
+    {
+      "id": "Q024",
+      "numero": 24,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 6,
+      "ponto_titulo": "Metodologias ágeis para desenvolvimento de projetos de inovação",
+      "subassuntos": [
+        "6.4"
+      ],
+      "transversal": "T7",
+      "prioridade": "Altíssima",
+      "ipp": 82,
+      "dificuldade": "Intermediária",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Brown (2009 — Design Thinking)",
+        "Design Council (Duplo Diamante)",
+        "Caroli (Lean Inception)"
+      ],
+      "enunciado": "Antes de contratar rotulagem em larga escala ou treinar modelos de aprendizado profundo para um novo aplicativo educacional inteligente, um docente orientador conduz uma fase de Product Discovery combinando Design Thinking (Brown, 2009), o modelo Duplo Diamante e a Lean Inception (Caroli). Essa condução caracteriza-se por:",
+      "alternativas": {
+        "A": "Iniciar diretamente pela arquitetura do modelo neural e definir o escopo completo do produto em contrato rígido antes de qualquer contato empático com docentes e estudantes.",
+        "B": "Aplicar o Duplo Diamante em fluxo linear único de convergência contínua, proibindo etapas divergentes de ideação para concentrar o time na otimização de hiperparâmetros.",
+        "C": "Utilizar a Lean Inception como substituto integral da fase de implementação em produção, buscando entregar na oficina de uma semana um sistema completo com todas as funcionalidades.",
+        "D": "Alternar divergência e convergência na imersão, ideação e prototipação de baixa fidelidade e realizar oficina colaborativa de Lean Inception para alinhar e delimitar o MVP.",
+        "E": "Restringir a empatia do Design Thinking a pesquisas quantitativas automatizadas sem prototipação, reservando a validação de valor apenas para após o lançamento comercial definitivo."
+      },
+      "gabarito": "D",
+      "comentario": {
+        "correta": "A alternativa D está correta. O Design Thinking (Brown, 2009) e o Duplo Diamante estruturam a descoberta em ciclos alternados de divergência (explorar o problema e gerar ideias) e convergência (definir o foco e prototipar), passando por imersão empática, ideação e prototipação rápida de baixo custo. Em seguida, a Lean Inception (Caroli) reúne o time em uma oficina colaborativa enxuta para alinhar visão de produto, jornadas e sequenciador de funcionalidades do Produto Mínimo Viável (MVP).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Abordagem Preditiva sem Empatia",
+            "explicacao": "Definir arquitetura complexa e escopo rígido antes da imersão com usuários viola o princípio centrado no ser humano do Design Thinking."
+          },
+          "B": {
+            "tipo_erro": "Erro Estrutural sobre o Duplo Diamante",
+            "explicacao": "O Duplo Diamante baseia-se justamente em duas fases alternadas de divergência e convergência (Descobrir/Definir e Desenvolver/Entregar), incentivando a ideação ampla antes de convergir."
+          },
+          "C": {
+            "tipo_erro": "Confusão sobre Escopo da Lean Inception",
+            "explicacao": "A Lean Inception (Caroli) é uma oficina de alinhamento e descoberta para definir o MVP a ser construído, não a construção completa do sistema definitivo em uma semana."
+          },
+          "E": {
+            "tipo_erro": "Esvaziamento de Empatia e Prototipação",
+            "explicacao": "Brown (2009) enfatiza observação qualitativa empática e prototipação rápida precoce para aprender com usuários antes de grandes investimentos de engenharia."
+          }
+        }
+      },
+      "fato_ancora": "Design Thinking (Brown, 2009) e Duplo Diamante alternam divergência e convergência (imersão, ideação e prototipação rápida), integrando-se à Lean Inception (Caroli) para alinhar a equipe e delimitar o MVP antes de codificar modelos pesados."
+    },
+    {
+      "id": "Q025",
+      "numero": 25,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 7,
+      "ponto_titulo": "Empreendedorismo tecnológico, propriedade intelectual e transferência de tecnologia",
+      "subassuntos": [
+        "7.1",
+        "7.2"
+      ],
+      "transversal": "T5",
+      "prioridade": "Média-Alta",
+      "ipp": 63,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Osterwalder & Pigneur (2011)",
+        "Blank & Dorf (2014)"
+      ],
+      "enunciado": "Uma startup deep tech incubada desenvolve um sistema de IA para análise preditiva de safras agrícolas. Após esboçar uma primeira versão do Business Model Canvas (Osterwalder & Pigneur, 2011), os fundadores decidem seguir a metodologia Customer Development (Blank & Dorf, 2014) antes de estruturar equipe comercial em escala. Qual conduta está correta?",
+      "alternativas": {
+        "A": "Tratar os 9 blocos do Canvas como hipóteses — integrando dados proprietários como recurso-chave e custo de GPU — e validá-las via Descoberta e Validação de Clientes até o product-market fit.",
+        "B": "Congelar o Business Model Canvas como plano de negócios definitivo de cinco anos e iniciar imediatamente a etapa de Construção da Empresa contratando força de vendas em larga escala.",
+        "C": "Elaborar o Canvas focando apenas em Atividades-Chave técnicas e Canais digitais, pois o modelo de Osterwalder & Pigneur dispensa mapear Estrutura de Custos computacionais e Fontes de Receita.",
+        "D": "Realizar a Descoberta de Clientes exclusivamente em reuniões internas da equipe de engenharia, evitando entrevistas em campo para proteger as suposições iniciais contra pivotagens.",
+        "E": "Assumir que uma startup de IA atinge product-market fit automaticamente quando a acurácia do modelo ultrapassa 95% em validação cruzada, independentemente de disposição a pagar."
+      },
+      "gabarito": "A",
+      "comentario": {
+        "correta": "A alternativa A está correta. Blank & Dorf (2014) definem startups como organizações temporárias em busca de um modelo de negócios repetível e escalável: cada bloco do Business Model Canvas (Osterwalder & Pigneur, 2011) funciona como hipótese a ser testada nas etapas de Descoberta de Clientes e Validação de Clientes até comprovar o product-market fit, contemplando em startups de IA ativos críticos como dados (Recursos-Chave) e infraestrutura computacional (Estrutura de Custos).",
+        "incorretas": {
+          "B": {
+            "tipo_erro": "Escala Prematura",
+            "explicacao": "Blank & Dorf (2014) apontam como erro fatal passar à Construção da Empresa (escala comercial) antes de validar hipóteses de problema, solução e modelo de receita."
+          },
+          "C": {
+            "tipo_erro": "Omissão de Blocos Essenciais do Canvas",
+            "explicacao": "O Business Model Canvas articula 9 blocos interdependentes, sendo indispensáveis Estrutura de Custos (como inferência/treinamento em GPU) e Fontes de Receita para testar viabilidade."
+          },
+          "D": {
+            "tipo_erro": "Isolamento de Laboratório",
+            "explicacao": "O princípio central do Customer Development ('get out of the building') exige testar hipóteses diretamente com clientes reais em campo, admitindo pivotagens quando refutadas."
+          },
+          "E": {
+            "tipo_erro": "Confusão entre Métrica Técnica e Product-Market Fit",
+            "explicacao": "Desempenho estatístico elevado em laboratório não garante product-market fit, que requer solução efetiva a uma dor relevante e validação de compra/adoção sustentável no mercado."
+          }
+        }
+      },
+      "fato_ancora": "No Customer Development (Blank & Dorf, 2014), os 9 blocos do Business Model Canvas (Osterwalder & Pigneur, 2011) são hipóteses validadas na Descoberta e Validação de Clientes até o product-market fit, antes da fase de escala."
+    },
+    {
+      "id": "Q026",
+      "numero": 26,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 7,
+      "ponto_titulo": "Empreendedorismo tecnológico, propriedade intelectual e transferência de tecnologia",
+      "subassuntos": [
+        "7.4",
+        "7.5",
+        "7.6",
+        "7.7",
+        "7.8"
+      ],
+      "transversal": "T5",
+      "prioridade": "Média-Alta",
+      "ipp": 63,
+      "dificuldade": "Muito Avançada",
+      "bloom": "Avaliação",
+      "formato": "Análise de Assertivas",
+      "fontes_ancora": [
+        "Lei nº 10.973/2004 (Marco Legal de CT&I)",
+        "Lei Complementar nº 182/2021 (Art. 11 — Sandbox Regulatório)",
+        "Etzkowitz & Leydesdorff (2000)"
+      ],
+      "enunciado": "Uma spin-off acadêmica originada em laboratório universitário e instalada em uma incubadora tecnológica negocia a exploração comercial de uma plataforma de IA em setor regulado. Analise as assertivas a seguir à luz da Lei nº 10.973/2004 (atualizada pela Lei nº 13.243/2016) e da Lei Complementar nº 182/2021:\n\nI. Em acordos de parceria para P&D&I entre ICT pública e empresa, a titularidade da propriedade intelectual e a participação nos resultados devem ser previstas em instrumento jurídico específico, nos termos do contrato — admitindo-se, inclusive, a cessão da totalidade dos direitos ao parceiro privado mediante compensação economicamente mensurável.\nII. Na transferência de tecnologia por ICT pública, o licenciamento transfere definitivamente a titularidade patrimonial da patente ao licenciado, ao passo que a cessão apenas autoriza uso temporário sem transferência de domínio, sendo vedada a exclusividade mesmo em desenvolvimento conjunto.\nIII. Por meio de ambiente regulatório experimental (sandbox regulatório — Art. 11 da LC nº 182/2021), órgãos com competência de regulamentação setorial podem afastar temporariamente a incidência de normas sob sua competência para que startups testem soluções inovadoras sob critérios, duração e alcance definidos.\nIV. A constituição de spin-offs acadêmicas em incubadoras dispensa atuação do Núcleo de Inovação Tecnológica (NIT) da ICT, pois a adoção de qualquer licença de pesos abertos (open weights) transfere automaticamente aos sócios a titularidade patrimonial de ativos criados na instituição pública.\n\nÉ correto apenas o que se afirma em:",
+      "alternativas": {
+        "A": "I e II.",
+        "B": "I e III.",
+        "C": "II e IV.",
+        "D": "I, II e III.",
+        "E": "II, III e IV."
+      },
+      "gabarito": "B",
+      "comentario": {
+        "correta": "A alternativa B está correta porque apenas I e III são verdadeiras. Na assertiva I, o Art. 9º (§§ 2º e 3º, com redação dada pela Lei nº 13.243/2016) da Lei nº 10.973/2004 exige previsão da titularidade e participação nos resultados em instrumento jurídico específico, nos termos do contrato, admitindo inclusive a cessão total da propriedade intelectual ao parceiro privado mediante compensação financeira ou não financeira economicamente mensurável. Na assertiva III, o Art. 11 da LC nº 182/2021 autoriza órgãos reguladores setoriais a instituir sandboxes regulatórios afastando temporariamente normas sob sua competência com critérios, duração e alcance definidos.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (II) e Omissão de III",
+            "explicacao": "A assertiva II inverte os institutos: é a cessão que transfere definitivamente a titularidade, enquanto o licenciamento autoriza exploração sem transferir propriedade; além disso, o Art. 6º da Lei nº 10.973/2004 admite expressamente o licenciamento com exclusividade."
+          },
+          "C": {
+            "tipo_erro": "Inclusão das Assertivas Falsas (II e IV)",
+            "explicacao": "Tanto II (inversão licenciamento/cessão) quanto IV (dispensa do NIT e falsa transferência patrimonial automática via open weights) são juridicamente incorretas."
+          },
+          "D": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (II)",
+            "explicacao": "Embora I e III estejam corretas, II inverte os conceitos de licenciamento e cessão e nega erroneamente a possibilidade legal de licenciamento exclusivo."
+          },
+          "E": {
+            "tipo_erro": "Inclusão de Assertivas Falsas (II e IV) e Omissão de I",
+            "explicacao": "Omite a assertiva verdadeira I sobre titularidade e cessão contratual em parcerias e valida as falsidades contidas em II e IV sobre transferência de tecnologia e governança do NIT."
+          }
+        }
+      },
+      "fato_ancora": "Na Lei nº 10.973/2004 (pós-Lei 13.243/2016), acordos de parceria definem PI nos termos do contrato, admitindo até cessão total mediante compensação mensurável (Art. 9º), licenciamento pode ter exclusividade (Art. 6º) e cessão transfere a titularidade; o sandbox regulatório (Art. 11 da LC nº 182/2021) afasta temporariamente normas setoriais sob regras definidas."
+    },
+    {
+      "id": "Q027",
+      "numero": 27,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 8,
+      "ponto_titulo": "Ética e aspectos regulatórios relacionados à Inteligência Artificial",
+      "subassuntos": [
+        "8.2",
+        "8.3"
+      ],
+      "transversal": "T4",
+      "prioridade": "Alta",
+      "ipp": 74,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Lei nº 13.709/2018 (LGPD — Arts. 5º, 6º, 11, 12, 13 e 38)"
+      ],
+      "enunciado": "Um hospital universitário desenvolve um sistema de IA para predição de risco de reinternação utilizando prontuários clínicos e dados biométricos. Para adequar o pipeline de dados à Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018), a equipe de engenharia e governança deve observar que:",
+      "alternativas": {
+        "A": "A substituição de nomes por códigos criptografados com chave de reidentificação mantida pelo hospital (pseudonimização) retira os registros do escopo de aplicação da LGPD.",
+        "B": "O tratamento de prontuários e dados biométricos pode fundamentar-se diretamente na base legal do legítimo interesse do controlador, por configurar categoria comum de dados pessoais.",
+        "C": "O princípio da necessidade (minimização) exige coletar o maior volume possível de atributos clínicos e demográficos irrestritos para compensar eventual perda de acurácia do modelo.",
+        "D": "A anonimização irreversível dos dados para treinamento dispensa segurança da informação, e o Relatório de Impacto (RIPD) só é aplicável após eventual incidente de vazamento.",
+        "E": "Dados biométricos e de saúde são sensíveis (Art. 11, sem legítimo interesse), dados pseudonimizados seguem pessoais (ao contrário dos anonimizados) e o cenário demanda minimização e RIPD."
+      },
+      "gabarito": "E",
+      "comentario": {
+        "correta": "A alternativa E está correta. Pela LGPD (Lei nº 13.709/2018), dados referentes à saúde e dados biométricos vinculados a pessoa natural são dados pessoais sensíveis (Art. 5º, II), cujo tratamento rege-se exclusivamente pelo Art. 11 — que não contempla a hipótese de legítimo interesse. Ademais, dados pseudonimizados (Art. 13, § 4º) mantêm associação possível via informação adicional e continuam sendo dados pessoais, diferindo dos dados anonimizados irreversivelmente (Art. 12); e operações de alto risco com dados sensíveis exigem minimização (Art. 6º, III) e Relatório de Impacto à Proteção de Dados Pessoais — RIPD (Art. 38).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Confusão entre Anonimização e Pseudonimização",
+            "explicacao": "Na LGPD (Art. 13, § 4º), a pseudonimização permite reidentificação mediante chave mantida separadamente, razão pela qual o dado permanece pessoal e sujeito integralmente à lei."
+          },
+          "B": {
+            "tipo_erro": "Erro sobre Dados Sensíveis e Base Legal (Art. 11)",
+            "explicacao": "Dados de saúde e biometria são sensíveis (Art. 5º, II) e o rol taxativo do Art. 11 da LGPD não inclui o legítimo interesse como base legal aplicável."
+          },
+          "C": {
+            "tipo_erro": "Inversão do Princípio da Necessidade",
+            "explicacao": "O princípio da necessidade (Art. 6º, III) determina limitação do tratamento ao mínimo necessário para as finalidades, com abrangência de dados pertinentes, proporcionais e não excessivos."
+          },
+          "D": {
+            "tipo_erro": "Momento Incorreto do RIPD",
+            "explicacao": "O Relatório de Impacto à Proteção de Dados Pessoais (Art. 38) é instrumento preventivo de avaliação e mitigação de riscos antes/durante o tratamento, não mera medida reativa pós-incidente."
+          }
+        }
+      },
+      "fato_ancora": "Na LGPD, dados de saúde e biometria são sensíveis (Art. 11, sem legítimo interesse); pseudonimização mantém o status de dado pessoal (Art. 13, § 4º), diferente da anonimização irreversível (Art. 12); e alto risco exige minimização (Art. 6º, III) e RIPD preventivo (Art. 38)."
+    },
+    {
+      "id": "Q028",
+      "numero": 28,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 8,
+      "ponto_titulo": "Ética e aspectos regulatórios relacionados à Inteligência Artificial",
+      "subassuntos": [
+        "8.1",
+        "8.4",
+        "8.5",
+        "8.8"
+      ],
+      "transversal": "T6",
+      "prioridade": "Alta",
+      "ipp": 74,
+      "dificuldade": "Muito Avançada",
+      "bloom": "Avaliação",
+      "formato": "Asserção-Razão",
+      "fontes_ancora": [
+        "Princípios de IA da OCDE (2024)",
+        "Recomendação UNESCO sobre Ética da IA (2021)",
+        "NIST AI RMF 1.0 (AI 100-1, 2023) & AI 600-1 (2024)",
+        "ISO/IEC 42001:2023",
+        "Barocas, Hardt & Narayanan (2023)"
+      ],
+      "enunciado": "Uma instituição de tecnologia implanta um programa de governança para sistemas de IA generativa e preditiva, articulando referenciais internacionais e controles técnicos contra discriminação algorítmica. Avalie as asserções a seguir e a relação proposta entre elas:\n\nI. Enquanto os Princípios de IA da OCDE (atualizados em 2024), a Recomendação da UNESCO e o NIST AI RMF 1.0 (complementado pelo perfil NIST AI 600-1 para IA generativa) fornecem diretrizes éticas e frameworks voluntários de gestão de riscos (Govern, Map, Measure, Manage), a norma ISO/IEC 42001:2023 estabelece requisitos auditáveis e certificáveis para um Sistema de Gestão de IA (AIMS), sendo recomendada a mitigação técnica de vieses nas etapas de pré-processamento, in-processing e pós-processamento.\n\nPORQUE\n\nII. O NIST AI RMF 1.0 possui caráter jurídico vinculante análogo ao de um regulamento estatal obrigatório, exigindo que a mitigação de viés ocorra exclusivamente na etapa de pós-processamento por meio da simples remoção de atributos protegidos no conjunto de dados de entrada.\n\nA respeito dessas asserções, assinale a opção correta:",
+      "alternativas": {
+        "A": "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "B": "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "C": "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "D": "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "E": "As asserções I e II são proposições falsas."
+      },
+      "gabarito": "C",
+      "comentario": {
+        "correta": "A alternativa C está correta porque a asserção I é verdadeira e a asserção II é falsa. A asserção I distingue com precisão o papel orientador/voluntário dos Princípios da OCDE (atualizados em maio de 2024), da Recomendação da UNESCO (2021) e do NIST AI RMF 1.0 / AI 600-1 (2023–2024) frente à natureza auditável e certificável da ISO/IEC 42001:2023 (AIMS), integrando os três momentos técnicos de mitigação de viés (pré-, in- e pós-processamento). Já a asserção II contém três erros: o NIST AI RMF é um guia voluntário (não regulamento vinculante); a mitigação de viés não se restringe ao pós-processamento; e remover atributos protegidos no conjunto de entrada é prática de pré-processamento (fairness through unawareness) insuficiente diante de variáveis proxy (Barocas et al., 2023).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Validação de Asserção Falsa (II) e Relação Causal Inexistente",
+            "explicacao": "A asserção II é falsa ao atribuir caráter legal vinculante ao NIST AI RMF 1.0 e confundir mitigação exclusiva em pós-processamento com remoção de atributos protegidos na entrada."
+          },
+          "B": {
+            "tipo_erro": "Validação Indevida da Asserção Falsa (II)",
+            "explicacao": "Embora reconheça ausência de vínculo justificativo, erra ao classificar a asserção II como proposição verdadeira."
+          },
+          "D": {
+            "tipo_erro": "Inversão dos Valores Lógicos",
+            "explicacao": "A asserção I reflete fielmente os referenciais OCDE (2024), UNESCO, NIST AI RMF / 600-1, ISO/IEC 42001:2023 e mitigação em três fases, enquanto a II é inteiramente falsa."
+          },
+          "E": {
+            "tipo_erro": "Rejeição Indevida da Asserção Verdadeira (I)",
+            "explicacao": "A asserção I está correta em todas as suas distinções institucionais e técnicas sobre governança e mitigação de viés."
+          }
+        }
+      },
+      "fato_ancora": "OCDE (2024) e UNESCO definem princípios éticos; NIST AI RMF (100-1/600-1) é framework voluntário de gestão de riscos; ISO/IEC 42001:2023 é norma certificável (AIMS); e a mitigação de viés articula pré-processamento, in-processing e pós-processamento."
+    },
+    {
+      "id": "Q029",
+      "numero": 29,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 9,
+      "ponto_titulo": "Educação a Distância: planejamento de componentes curriculares, produção de materiais didáticos digitais, gravação de videoaulas e utilização de Ambientes Virtuais de Aprendizagem",
+      "subassuntos": [
+        "9.1",
+        "9.2",
+        "9.4"
+      ],
+      "transversal": "T3",
+      "prioridade": "Altíssima",
+      "ipp": 80,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Filatro & Cavalcanti (2019 — Design Instrucional 4.0)",
+        "Biggs (Alinhamento Construtivo)",
+        "Creative Commons / REA (5 Rs)"
+      ],
+      "enunciado": "Um docente EBTT planeja um componente curricular de Inteligência Artificial na modalidade EaD visando atualizar continuamente conteúdos sujeitos à rápida obsolescência e disponibilizá-los como Recursos Educacionais Abertos (REA). Com base no Design Instrucional (Filatro), no alinhamento construtivo e nas licenças Creative Commons, qual decisão de planejamento é adequada?",
+      "alternativas": {
+        "A": "Alinhar objetivos de aprendizagem, atividades no AVA e avaliação, combinar ADDIE com ciclos ágeis (DI 4.0) e licenciar em CC BY ou CC BY-SA para permitir os 5 Rs (sem cláusula ND).",
+        "B": "Adotar o modelo ADDIE de forma estritamente sequencial sem revisões após o lançamento e publicar os materiais sob licença CC BY-ND, pois a cláusula Sem Derivações amplia o remix de REA.",
+        "C": "Definir os instrumentos avaliativos no AVA antes e independentemente dos objetivos de aprendizagem, restringindo os materiais digitais a copyright fechado para garantir acesso público aberto.",
+        "D": "Substituir o planejamento instrucional pela simples conversão de apostilas presenciais em PDFs estáticos, adotando licença CC BY-NC-ND como padrão obrigatório para qualificar o material como REA.",
+        "E": "Eliminar a etapa de análise contextual do modelo ADDIE e priorizar exclusivamente provas objetivas de memorização desconectadas das atividades práticas propostas no ambiente virtual."
+      },
+      "gabarito": "A",
+      "comentario": {
+        "correta": "A alternativa A está correta. O alinhamento construtivo assegura coerência direta entre objetivos de aprendizagem, atividades mediadas no AVA e instrumentos de avaliação. Na concepção de Design Instrucional 4.0 (Filatro & Cavalcanti, 2019), o ciclo ADDIE (Análise, Design, Desenvolvimento, Implementação e Avaliação) ganha iteratividade ágil para acompanhar a rápida evolução da IA. Para caracterizar plenamente Recursos Educacionais Abertos (5 Rs: reter, reutilizar, revisar, remixar e redistribuir), utilizam-se licenças abertas como CC BY ou CC BY-SA, evitando a cláusula ND (Sem Derivações), que impede adaptação e remix.",
+        "incorretas": {
+          "B": {
+            "tipo_erro": "Rigidez do ADDIE e Incompatibilidade da Cláusula ND com REA",
+            "explicacao": "A execução linear sem revisão contínua compromete a atualização em IA; além disso, a cláusula ND (NoDerivatives) proíbe obras derivadas, bloqueando revisar e remixar nos REA."
+          },
+          "C": {
+            "tipo_erro": "Ruptura do Alinhamento Construtivo e Erro Jurídico",
+            "explicacao": "Avaliações devem derivar dos objetivos de aprendizagem (alinhamento construtivo), e copyright tradicional fechado ('todos os direitos reservados') é o oposto de um REA aberto."
+          },
+          "D": {
+            "tipo_erro": "Transposição Passiva para PDF e Restrição ND",
+            "explicacao": "Converter apostilas em PDF estático ignora princípios de design instrucional interativo em EaD, e licenças com cláusula ND não permitem a liberdade plena de adaptação exigida pelos 5 Rs dos REA."
+          },
+          "E": {
+            "tipo_erro": "Supressão de Análise e Desalinhamento Avaliativo",
+            "explicacao": "A fase de Análise do ADDIE identifica perfil dos estudantes e contexto tecnológico; provas de memorização desconectadas das atividades rompem o alinhamento construtivo."
+          }
+        }
+      },
+      "fato_ancora": "O alinhamento construtivo conecta objetivos, atividades no AVA e avaliação; o DI 4.0 (Filatro) torna o ADDIE iterativo; e REAs plenos (5 Rs) usam licenças abertas sem cláusula ND (ex.: CC BY ou CC BY-SA)."
+    },
+    {
+      "id": "Q030",
+      "numero": 30,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 9,
+      "ponto_titulo": "Educação a Distância: planejamento de componentes curriculares, produção de materiais didáticos digitais, gravação de videoaulas e utilização de Ambientes Virtuais de Aprendizagem",
+      "subassuntos": [
+        "9.4",
+        "9.7",
+        "9.8"
+      ],
+      "transversal": "T3",
+      "prioridade": "Altíssima",
+      "ipp": 80,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Bacich & Moran (2018)",
+        "Moore & Kearsley (2013)",
+        "Ferreira (2013)"
+      ],
+      "enunciado": "Em uma disciplina técnica de IA ofertada em Ambiente Virtual de Aprendizagem (AVA), o docente identifica baixa interação nos fóruns assíncronos e entregas textuais padronizadas com indícios de geração automática acrítica por modelos de linguagem. Para fortalecer a mediação ativa, o feedback formativo e a integridade avaliativa, o docente deve:",
+      "alternativas": {
+        "A": "Adotar detectores automáticos de texto por IA como prova definitiva para reprovação sumária, substituindo o feedback formativo e os fóruns por uma única prova final de múltipla escolha.",
+        "B": "Proibir integralmente qualquer uso de ferramentas digitais nos estudos, mantendo fóruns genéricos sem mediação docente e oferecendo respostas corretivas apenas ao término do semestre letivo.",
+        "C": "Transferir toda a interação síncrona e assíncrona para respostas padronizadas geradas por chatbot sem curadoria pedagógica, avaliando os estudantes somente pelo número de acessos no AVA.",
+        "D": "Mediar fóruns com problematização real, integrar encontros síncronos dialógicos, prover feedback formativo oportuno e exigir defesa oral, registro de processo e auditoria crítica de saídas de IA.",
+        "E": "Manter enunciados idênticos de listas teóricas abertas sem rastreabilidade de etapas, atribuindo nota máxima automática a qualquer submissão entregue dentro do prazo no ambiente virtual."
+      },
+      "gabarito": "D",
+      "comentario": {
+        "correta": "A alternativa D está correta. A mediação docente ativa no AVA (Ferreira, 2013; Moore & Kearsley, 2013) articula fóruns assíncronos problematizadores com momentos síncronos dialógicos e feedback formativo tempestivo ao longo do percurso. Diante do risco de plágio e uso acrítico de IA generativa, metodologias ativas (Bacich & Moran, 2018) e avaliação autêntica priorizam rastreabilidade do processo de desenvolvimento, defesa/arguição oral e exercícios de auditoria crítica sobre respostas de modelos.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Confiabilidade Falsa de Detectores e Regressão Somativa",
+            "explicacao": "Detectores automáticos de texto por IA possuem taxas expressivas de falsos positivos e não servem como prova isolada de reprovação sumária; reduzir tudo a uma prova única elimina a função formativa da avaliação."
+          },
+          "B": {
+            "tipo_erro": "Passividade de Mediação e Feedback Tardio",
+            "explicacao": "Fóruns sem mediação docente e feedback entregue apenas ao fim do semestre impedem correção de rota durante a aprendizagem e ampliam evasão."
+          },
+          "C": {
+            "tipo_erro": "Automatização Pedagógica Acrítica e Avaliação por Cliques",
+            "explicacao": "Substituir mediação pedagógica qualificada por respostas não curadas de chatbot e avaliar somente por contagem de acessos no AVA não mensura construção conceitual nem autoria."
+          },
+          "E": {
+            "tipo_erro": "Vulnerabilidade Avaliativa ao Plágio",
+            "explicacao": "Manter tarefas padronizadas e repetidas sem verificação de processo nem autoria incentiva o uso mecânico de IA generativa sem aprendizagem significativa."
+          }
+        }
+      },
+      "fato_ancora": "Na EaD contemporânea, mediação docente ativa combina fóruns problematizadores, encontros síncronos dialógicos e feedback formativo oportuno; contra plágio e uso acrítico de IA generativa, adotam-se registro de processo, defesa oral e auditoria crítica de saídas."
+    },
+    {
+      "id": "Q031",
+      "numero": 31,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 4,
+      "ponto_titulo": "Concepção, arquitetura e desenvolvimento de soluções baseadas em Inteligência Artificial",
+      "subassuntos": [
+        "4.4",
+        "4.11"
+      ],
+      "transversal": "T1",
+      "prioridade": "Crítica",
+      "ipp": 95,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2025)",
+        "Lewis et al. (2020)"
+      ],
+      "enunciado": "Uma equipe de inovação tecnológica desenvolve um assistente de atendimento baseado em Retrieval-Augmented Generation (RAG) sobre normativas técnicas e precisa estruturar um pipeline contínuo de avaliação antes de atualizar prompts ou o modelo recuperador em produção. Considerando as limitações de métricas léxicas tradicionais e as boas práticas de avaliação de aplicações com modelos fundacionais (Huyen, 2025), qual abordagem avaliativa é tecnicamente adequada?",
+      "alternativas": {
+        "A": "Adotar exclusivamente BLEU e ROUGE como critérios decisórios de produção, pois a sobreposição exata de N-gramas captura integralmente equivalência semântica e ausência de alucinações factuais.",
+        "B": "Avaliar separadamente recuperação (relevância de contexto) e geração (fidelidade às fontes recuperadas), combinando golden datasets de regressão com LLM-as-a-judge calibrado por revisão humana.",
+        "C": "Utilizar apenas a perplexidade do LLM gerador sobre o texto de saída para validar o sistema RAG, dispensando casos de teste fixos ou verificação se a resposta contraria os trechos recuperados.",
+        "D": "Confiar integralmente em um único LLM-as-a-judge sem mitigação de viés de posição ou extensão, eliminando qualquer amostragem humana e testes determinísticos de formato estruturado.",
+        "E": "Substituir a avaliação por inspeção manual ad hoc de dez consultas aleatórias após cada alteração de prompt, evitando métricas automatizadas por não existirem métodos para avaliar fidelidade em RAG."
+      },
+      "gabarito": "B",
+      "comentario": {
+        "correta": "A alternativa B está correta. Conforme Huyen (2025), a avaliação rigorosa de sistemas RAG (Lewis et al., 2020) desacopla a etapa de recuperação (relevância e cobertura dos trechos recuperados) da etapa de geração (fidelidade às evidências do contexto e pertinência à pergunta), integrando conjuntos de regressão (golden datasets) e avaliadores baseados em LLM (LLM-as-a-judge) calibrados contra julgamento humano.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Limitação de Métricas Léxicas",
+            "explicacao": "Métricas baseadas em N-gramas como BLEU e ROUGE medem apenas sobreposição superficial de palavras, falhando em detectar paráfrases válidas ou alucinações sutis semanticamente contrárias às fontes."
+          },
+          "C": {
+            "tipo_erro": "Métrica Insuficiente para Fidelidade Factual",
+            "explicacao": "A perplexidade mede quão provável o texto gerado é segundo a distribuição do modelo, mas não verifica aterramento (grounding) nem fidelidade aos documentos recuperados no RAG."
+          },
+          "D": {
+            "tipo_erro": "Uso Acrítico de LLM-as-a-Judge",
+            "explicacao": "Avaliadores LLM-as-a-judge sofrem vieses conhecidos (como preferência por respostas mais longas ou posição de opções) e exigem calibração humana e testes determinísticos complementares (Huyen, 2025)."
+          },
+          "E": {
+            "tipo_erro": "Ausência de Pipeline Reprodutível",
+            "explicacao": "Amostragem ad hoc sem casos de regressão não garante detecção de regressões após mudanças de prompt, e existem protocolos consolidados para medir fidelidade e relevância em RAG."
+          }
+        }
+      },
+      "fato_ancora": "Em pipelines RAG (Huyen, 2025), deve-se avaliar separadamente recuperação e geração (fidelidade às fontes), combinando golden datasets de regressão com LLM-as-a-judge calibrado por revisão humana, sem depender apenas de BLEU/ROUGE ou perplexidade."
+    },
+    {
+      "id": "Q032",
+      "numero": 32,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 4,
+      "ponto_titulo": "Concepção, arquitetura e desenvolvimento de soluções baseadas em Inteligência Artificial",
+      "subassuntos": [
+        "4.5",
+        "4.6",
+        "4.11"
+      ],
+      "transversal": "T1",
+      "prioridade": "Crítica",
+      "ipp": 95,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2024)",
+        "Huyen (2025)",
+        "Goodfellow et al. (2016)"
+      ],
+      "enunciado": "Em uma solução inteligente de monitoramento agrícola instalada em propriedades rurais com conectividade intermitente, câmeras embarcadas precisam classificar pragas em tempo real com baixo consumo energético, enviando apenas resumos críticos para análise aprofundada em nuvem quando houver sinal. Para atender às restrições de latência, banda e disponibilidade em produção (Huyen, 2024), a arquitetura de implantação mais adequada deve:",
+      "alternativas": {
+        "A": "Executar exclusivamente inferência síncrona em modelo fundacional massivo na nuvem para cada quadro capturado, interrompendo toda a operação local sempre que houver oscilação de rede.",
+        "B": "Implantar na borda o modelo completo em precisão FP32 sem compressão, utilizando destilação de conhecimento apenas para converter pesos de ponto flutuante de 32 bits em inteiros de 8 bits.",
+        "C": "Adotar processamento estritamente batch noturno em servidor remoto para o alerta imediato de campo, descartando fallback heurístico local por incompatibilidade com dispositivos embarcados.",
+        "D": "Empregar modelo compacto na borda otimizado por quantização ou destilação (student) com fallback local determinístico, reservando a nuvem para casos ambíguos assíncronos e reanálise periódica.",
+        "E": "Substituir o fallback de degradação graciosa por retreinamento contínuo direto no microcontrolador a cada imagem recebida, garantindo acurácia constante sem necessidade de nuvem ou validação."
+      },
+      "gabarito": "D",
+      "comentario": {
+        "correta": "A alternativa D está correta. Em cenários de conectividade restrita e resposta imediata, Huyen (2024) recomenda arquitetura híbrida Edge AI + Nuvem: técnicas de compressão como quantização (redução de precisão numérica) e destilação de conhecimento (treinamento de modelo menor student a partir de um teacher) viabilizam inferência rápida e econômica na borda, apoiadas por fallback determinístico para degradação graciosa e sincronização assíncrona em nuvem para casos incertos.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Falha de Disponibilidade e Latência",
+            "explicacao": "Depender exclusivamente de inferência síncrona na nuvem inviabiliza a operação em campo durante quedas de conectividade e gera alto custo de banda de vídeo."
+          },
+          "B": {
+            "tipo_erro": "Confusão entre Quantização e Destilação",
+            "explicacao": "Converter precisão de FP32 para INT8 é quantização, e não destilação de conhecimento (que consiste em treinar uma arquitetura compacta student para imitar um modelo maior teacher)."
+          },
+          "C": {
+            "tipo_erro": "Incompatibilidade Batch vs. Tempo Real",
+            "explicacao": "Processamento em lote (batch) noturno prioriza throughput, mas não atende à detecção em tempo real no campo nem substitui mecanismos locais de fallback."
+          },
+          "E": {
+            "tipo_erro": "Inviabilidade Computacional e Risco de Degradação",
+            "explicacao": "Retreinar redes em microcontroladores a cada quadro sem rótulos nem validação consome energia excessiva e introduz risco severo de regressão e esquecimento catastrófico."
+          }
+        }
+      },
+      "fato_ancora": "Em ambientes com conectividade intermitente, arquiteturas híbridas Edge + Nuvem utilizam quantização (redução de bits) ou destilação (modelo student) na borda com fallback local para degradação graciosa, reservando processamento assíncrono pesado à nuvem."
+    },
+    {
+      "id": "Q033",
+      "numero": 33,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 2,
+      "ponto_titulo": "Desenvolvimento de produtos e serviços baseados em Inteligência Artificial",
+      "subassuntos": [
+        "2.2",
+        "2.3",
+        "2.5"
+      ],
+      "transversal": "T2",
+      "prioridade": "Crítica",
+      "ipp": 91,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2024)",
+        "Sculley et al. (2015)"
+      ],
+      "enunciado": "Uma plataforma de crédito digital observa que seu modelo atinge alto desempenho na validação offline, mas sofre queda acentuada em produção porque o serviço em tempo real calcula agregações de histórico recente com janelas temporais distintas das usadas no treinamento. Além disso, o time comercial deseja comparar a nova política de aprovação contra a atual minimizando perdas financeiras durante o experimento. Para resolver a inconsistência de atributos e conduzir o experimento em produção (Huyen, 2024), recomenda-se:",
+      "alternativas": {
+        "A": "Eliminar o training-serving skew unificando transformações em uma feature store (camadas offline e online consistentes) e comparar variantes com Teste A/B ou Multi-Armed Bandits controlados.",
+        "B": "Manter scripts independentes de cálculo de features no treino e na API de produção, compensando o training-serving skew apenas com aumento do tamanho da amostra no conjunto de treinamento.",
+        "C": "Utilizar feature store offline diretamente para requisições síncronas de milissegundos em produção e empregar Multi-Armed Bandits sem controle de aleatorização para substituir métricas técnicas.",
+        "D": "Tratar o descompasso como simples data drift inevitável e realizar Shadow Deployment definitivo como substituto de Testes A/B para medir diretamente a conversão comercial dos usuários expostos.",
+        "E": "Remover todas as variáveis agregadas temporais do modelo de risco e validar a nova política apenas com testes unitários de esquema JSON antes de liberá-la integralmente a 100% dos clientes."
+      },
+      "gabarito": "A",
+      "comentario": {
+        "correta": "A alternativa A está correta. Conforme Huyen (2024) e Sculley et al. (2015), a discrepância entre a geração de atributos no treino e na inferência configura training-serving skew, mitigado por uma feature store que compartilha definições entre camadas offline (treino em lote) e online (baixa latência). Para validar impacto causal de negócio em produção reduzindo perdas, aplicam-se Testes A/B controlados ou Multi-Armed Bandits, que equilibram exploração e aproveitamento da melhor variante.",
+        "incorretas": {
+          "B": {
+            "tipo_erro": "Manutenção da Causa Raiz do Skew",
+            "explicacao": "Aumentar o volume de treinamento não corrige transformações divergentes entre pipelines de treino e inferência; pipelines duplicados perpetuam o training-serving skew."
+          },
+          "C": {
+            "tipo_erro": "Erro Arquitetural em Feature Store",
+            "explicacao": "Armazenamentos offline (data warehouses/lakes) têm alta latência e não atendem a inferência síncrona em milissegundos, papel específico da camada online da feature store."
+          },
+          "D": {
+            "tipo_erro": "Confusão entre Skew, Drift e Shadow Deployment",
+            "explicacao": "Training-serving skew é falha de consistência de engenharia, não data drift; e Shadow Deployment não expõe saídas ao usuário, logo não mede conversão comercial."
+          },
+          "E": {
+            "tipo_erro": "Perda de Sinal Preditivo e Liberação Arriscada",
+            "explicacao": "Excluir atributos temporais relevantes empobrece o modelo, e validar apenas esquema JSON sem experimento controlado antes de expor 100% dos usuários gera alto risco financeiro."
+          }
+        }
+      },
+      "fato_ancora": "Feature stores evitam training-serving skew ao unificar definições de atributos entre camadas offline (treino) e online (baixa latência); já Testes A/B e Multi-Armed Bandits avaliam impacto causal em produção."
+    },
+    {
+      "id": "Q034",
+      "numero": 34,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 2,
+      "ponto_titulo": "Desenvolvimento de produtos e serviços baseados em Inteligência Artificial",
+      "subassuntos": [
+        "2.5",
+        "2.7",
+        "2.9"
+      ],
+      "transversal": "T2",
+      "prioridade": "Crítica",
+      "ipp": 91,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2024)",
+        "Huyen (2025)",
+        "Russell & Norvig (2022)"
+      ],
+      "enunciado": "Uma plataforma de cursos e conteúdos educacionais digitais implanta um motor de recomendação como serviço (AIaaS) e enfrenta dois desafios: novos usuários e cursos recém-lançados ainda não possuem histórico de interações (cold start), e recomendações excessivamente focadas no histórico imediato reduzem a diversidade temática (bolhas de filtro). Do ponto de vista de produto de IA, a arquitetura mais adequada consiste em:",
+      "alternativas": {
+        "A": "Adotar exclusivamente filtragem colaborativa pura baseada em matriz usuário–item esparsa, pois esse método resolve nativamente o cold start de novos itens sem recorrer a metadados descritivos.",
+        "B": "Otimizar apenas a taxa de cliques imediata (CTR) com filtragem estritamente baseada em conteúdo idêntico ao último acesso, eliminando métricas de retenção, diversidade e retorno sobre investimento (ROI).",
+        "C": "Substituir a personalização por ordenação alfabética estática do catálogo, assumindo que sistemas de recomendação híbridos são incapazes de combinar sinais de perfil de conteúdo e interações colaborativas.",
+        "D": "Consumir APIs pagas de LLMs de altíssimo porte para ranquear todo o catálogo a cada carregamento de página, ignorando custos de inferência por requisição e latência percebida pelo usuário final.",
+        "E": "Combinar abordagem híbrida (filtragem colaborativa + baseada em conteúdo/metadados para mitigar cold start) com políticas de diversidade/exploração conectadas a métricas de negócio, retenção e ROI."
+      },
+      "gabarito": "E",
+      "comentario": {
+        "correta": "A alternativa E está correta. Sistemas de recomendação híbridos combinam filtragem colaborativa (padrões entre usuários) com filtragem baseada em conteúdo (metadados de itens e perfis), contornando o problema de cold start em novos usuários e cursos. A inclusão de re-ranqueamento por diversidade/exploração evita bolhas de filtro, e o alinhamento com retenção e ROI assegura sustentabilidade econômica do produto AIaaS (Huyen, 2024).",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Limitação Clássica da Filtragem Colaborativa",
+            "explicacao": "A filtragem colaborativa pura depende de histórico prévio de interações e sofre justamente com o problema de cold start quando novos itens ou usuários entram sem avaliações."
+          },
+          "B": {
+            "tipo_erro": "Miopia de Métrica e Aprofundamento de Bolha",
+            "explicacao": "Otimizar apenas CTR imediato com itens idênticos agrava bolhas de filtro e negligencia retenção de longo prazo e viabilidade econômica (ROI) do serviço."
+          },
+          "C": {
+            "tipo_erro": "Negação da Arquitetura Híbrida",
+            "explicacao": "Sistemas híbridos foram concebidos exatamente para integrar sinais de conteúdo e padrões colaborativos, superando limitações individuais de cada abordagem."
+          },
+          "D": {
+            "tipo_erro": "Inviabilidade Econômica e de Latência (Build vs. Buy / Custos)",
+            "explicacao": "Invocar LLMs pesados em todo o catálogo a cada página gera latência elevada e custo proibitivo por requisição, comprometendo o ROI em serviços de recomendação em escala (Huyen, 2025)."
+          }
+        }
+      },
+      "fato_ancora": "Sistemas de recomendação híbridos combinam filtragem colaborativa e baseada em conteúdo para mitigar cold start; políticas de diversidade combatem bolhas de filtro, devendo-se alinhar métricas técnicas a retenção, latência, custo de inferência e ROI."
+    },
+    {
+      "id": "Q035",
+      "numero": 35,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 1,
+      "ponto_titulo": "Inteligência Artificial aplicada à inovação tecnológica",
+      "subassuntos": [
+        "1.4",
+        "1.8"
+      ],
+      "transversal": "T4",
+      "prioridade": "Crítica",
+      "ipp": 93,
+      "dificuldade": "Avançada",
+      "bloom": "Compreensão",
+      "formato": "Análise de Assertivas",
+      "fontes_ancora": [
+        "EBIA (2021)",
+        "PBIA (2024–2028 — MCTI/CGEE)",
+        "Projeto Metrópole IA 360"
+      ],
+      "enunciado": "Sobre a evolução das políticas públicas brasileiras de Inteligência Artificial e sua articulação com projetos de pesquisa aplicada, capacitação e inovação em instituições públicas, analise as assertivas a seguir:\n\nI. A Estratégia Brasileira de Inteligência Artificial (EBIA, 2021) estabeleceu eixos temáticos iniciais voltados a pesquisa, desenvolvimento, inovação, empreendedorismo e uso ético da IA no país.\nII. O Plano Brasileiro de Inteligência Artificial (PBIA 2024–2028), elaborado pelo MCTI em parceria com o CGEE, prevê investimentos voltados à infraestrutura de supercomputação com energia renovável, desenvolvimento de LLMs em língua portuguesa para soberania linguística e cultural, modernização do setor público e capacitação.\nIII. O PBIA 2024–2028 restringe o financiamento público exclusivamente à aquisição de modelos proprietários estrangeiros, vedando investimentos em infraestrutura nacional de computação de alto desempenho ou formação de talentos.\nIV. Iniciativas institucionais de formação e inovação em IA alinham-se às diretrizes nacionais ao integrar qualificação técnica e superior em escala, extensão social e pesquisa aplicada conectada ao setor produtivo.\n\nÉ correto apenas o que se afirma em:",
+      "alternativas": {
+        "A": "I e III.",
+        "B": "II e IV.",
+        "C": "I, II e IV.",
+        "D": "II, III e IV.",
+        "E": "I e II."
+      },
+      "gabarito": "C",
+      "comentario": {
+        "correta": "A alternativa C está correta porque apenas as assertivas I, II e IV são verdadeiras. A EBIA (2021) definiu os eixos estruturantes iniciais de IA no Brasil; o PBIA 2024–2028 (MCTI/CGEE, cerca de R$ 23 bilhões) complementou-a com foco em supercomputação renovável, modelos de linguagem em português (soberania linguística e cultural), IA no setor público, capacitação e inovação produtiva; e programas como o Metrópole IA 360 convergem com essas prioridades ao integrar ensino técnico/superior, extensão e setor produtivo.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (III) e Omissão de II e IV",
+            "explicacao": "A assertiva III é falsa porque o PBIA 2024–2028 prioriza exatamente o fortalecimento de infraestrutura nacional de supercomputação, soberania linguística com LLMs em português e capacitação em massa."
+          },
+          "B": {
+            "tipo_erro": "Omissão de Assertiva Verdadeira (I)",
+            "explicacao": "Deixa de incluir a assertiva I, que caracteriza corretamente o papel histórico e temático da EBIA (2021)."
+          },
+          "D": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (III) e Omissão de I",
+            "explicacao": "Além de omitir a assertiva I, inclui III, que contraria os objetivos centrais de soberania computacional e formação de talentos do PBIA 2024–2028."
+          },
+          "E": {
+            "tipo_erro": "Omissão de Assertiva Verdadeira (IV)",
+            "explicacao": "Embora I e II estejam corretas, omite IV, que traduz corretamente a convergência entre programas institucionais de capacitação/inovação e a política nacional."
+          }
+        }
+      },
+      "fato_ancora": "A EBIA (2021) lançou os eixos temáticos iniciais, enquanto o PBIA 2024–2028 (MCTI/CGEE) aporta investimentos em supercomputação com energia renovável, LLMs em português (soberania), setor público, capacitação e inovação produtiva."
+    },
+    {
+      "id": "Q036",
+      "numero": 36,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 1,
+      "ponto_titulo": "Inteligência Artificial aplicada à inovação tecnológica",
+      "subassuntos": [
+        "1.5"
+      ],
+      "transversal": "T1",
+      "prioridade": "Crítica",
+      "ipp": 93,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Huyen (2025)",
+        "NIST AI 600-1 (2024)",
+        "PPC Técnico — IA na Engenharia de Software"
+      ],
+      "enunciado": "Uma equipe de desenvolvimento de software adota assistentes baseados em modelos fundacionais para acelerar a geração de código, refatoração de módulos legados e criação de suítes de testes automatizados. Para capturar ganhos reais de produtividade sem comprometer a confiabilidade do produto em produção, o docente ou líder técnico deve orientar o time considerando que essas ferramentas:",
+      "alternativas": {
+        "A": "Dispensam revisão por pares e testes automatizados independentes, pois modelos treinados em repositórios públicos garantem código livre de falhas de segurança e incompatibilidades lógicas.",
+        "B": "Ampliam a produtividade na escrita e refatoração, mas exigem revisão humana, análise estática e testes rigorosos diante de riscos como alucinação de APIs, vulnerabilidades e conflitos de licença.",
+        "C": "Eliminam a necessidade de compreender requisitos de negócio ou arquitetura de software, cabendo ao desenvolvedor apenas aceitar integralmente as sugestões geradas antes do deploy automático.",
+        "D": "Geram apenas código sintaticamente inválido quando ocorrem alucinações, tornando desnecessárias verificações semânticas, auditoria de dependências contra pacotes inexistentes ou varredura de segredos.",
+        "E": "Substituem integralmente os processos de integração contínua (CI), uma vez que o próprio LLM executa verificação formal matemática de correção e conformidade jurídica de licenças open source."
+      },
+      "gabarito": "B",
+      "comentario": {
+        "correta": "A alternativa B está correta. Conforme as diretrizes curriculares de IA aplicada e a engenharia de aplicações com modelos fundacionais (Huyen, 2025; NIST AI 600-1), assistentes generativos aceleram codificação, refatoração e criação de testes, mas podem alucinar bibliotecas/APIs inexistentes, introduzir vulnerabilidades de segurança, gerar regressões semânticas e reproduzir trechos incompatíveis com licenças do projeto, tornando indispensáveis revisão humana, análise estática e testes automatizados.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Superestimação da Confiabilidade de LLMs",
+            "explicacao": "Modelos treinados em repositórios públicos frequentemente replicam padrões inseguros e erros lógicos, jamais dispensando revisão por pares e validação automatizada."
+          },
+          "C": {
+            "tipo_erro": "Substituição Acrítica da Engenharia de Software",
+            "explicacao": "Sem domínio de requisitos e arquitetura, o desenvolvedor não consegue avaliar adequação, acoplamento ou efeitos colaterais de trechos sugeridos por IA."
+          },
+          "D": {
+            "tipo_erro": "Erro sobre Natureza das Alucinações em Código",
+            "explicacao": "Código gerado por LLM costuma ser sintaticamente válido, porém semanticamente incorreto ou referenciando pacotes alucinados (risco de slopsquatting), exigindo verificação semântica e de dependências."
+          },
+          "E": {
+            "tipo_erro": "Atribuição Indevida de Verificação Formal",
+            "explicacao": "LLMs realizam geração probabilística de tokens, não verificação formal matemática nem auditoria jurídica vinculante de licenças; pipelines de CI continuam essenciais."
+          }
+        }
+      },
+      "fato_ancora": "Assistentes de código baseados em IA aumentam produtividade em geração, testes e refatoração, mas trazem riscos de alucinação de APIs/bibliotecas, vulnerabilidades, regressão semântica e conflitos de licenciamento, exigindo revisão humana e testes rigorosos."
+    },
+    {
+      "id": "Q037",
+      "numero": 37,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 3,
+      "ponto_titulo": "Transformação digital e aplicações da Inteligência Artificial",
+      "subassuntos": [
+        "3.1",
+        "3.5",
+        "3.6"
+      ],
+      "transversal": "T4",
+      "prioridade": "Crítica",
+      "ipp": 89,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "Davenport (2018)",
+        "Westerman et al. (2014)",
+        "Rogers (2017)"
+      ],
+      "enunciado": "Uma indústria de médio porte pretende iniciar sua jornada de Transformação Digital com IA. A diretoria hesita entre financiar um projeto monumental isolado (moonshot) para substituir todo o ERP por IA autônoma de uma só vez ou iniciar um programa de manutenção preditiva em linhas críticas integrando sensores IoT existentes, capacitação de operadores e revisão de fluxos de decisão. À luz de Davenport (2018) e Westerman et al. (2014), a recomendação estratégica mais eficaz é:",
+      "alternativas": {
+        "A": "Priorizar o projeto moonshot de substituição total imediata sem capacitação interna, pois ganhos de Transformação Digital dependem apenas da aquisição de tecnologia avançada de alto custo.",
+        "B": "Instalar sensores IoT de manutenção preditiva mantendo exatamente as rotinas decisórias e metas antigas sem envolver operadores, tratando mudança cultural como irrelevante ao projeto.",
+        "C": "Adiar qualquer aplicação operacional de aprendizado de máquina até que todos os processos fabris sejam totalmente autônomos, evitando entregas incrementais por não gerarem aprendizado organizacional.",
+        "D": "Iniciar pela manutenção preditiva orientada a ganhos operacionais mensuráveis, combinando capacidade digital (dados de sensores) com capacidade de liderança, capacitação e gestão da mudança.",
+        "E": "Terceirizar a tomada de decisão de fábrica para modelos caixa-preta sem integração com os times de engenharia, substituindo indicadores de disponibilidade industrial por métricas abstratas de modelo."
+      },
+      "gabarito": "D",
+      "comentario": {
+        "correta": "A alternativa D está correta. Davenport (2018) recomenda que organizações priorizem aplicações pragmáticas de IA em processos operacionais reais com retorno mensurável (como manutenção preditiva na Indústria 4.0) em vez de 'moonshots' caros e desconectados do negócio. Em convergência, Westerman et al. (2014) mostram que 'Digital Masters' combinam capacidade digital (tecnologia e dados de IoT) com capacidade de liderança, governança e gestão da mudança cultural.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Viés Tecnocêntrico e Risco de Moonshot",
+            "explicacao": "Davenport (2018) alerta especificamente contra projetos monumentais desconectados das capacidades organizacionais; comprar tecnologia sem capacitação cultural tende ao fracasso."
+          },
+          "B": {
+            "tipo_erro": "Negligência da Gestão da Mudança",
+            "explicacao": "Rogers (2017) e Westerman et al. (2014) destacam que a Transformação Digital falha quando não redefine processos decisórios, cultura e engajamento das equipes operacionais."
+          },
+          "C": {
+            "tipo_erro": "Paralisia por Perfeccionismo",
+            "explicacao": "Ganhos incrementais em casos de uso concretos constroem maturidade de dados e confiança institucional ao longo da jornada digital."
+          },
+          "E": {
+            "tipo_erro": "Desconexão Negócio–Tecnologia",
+            "explicacao": "Isolar modelos caixa-preta da engenharia fabril e ignorar KPIs industriais (como disponibilidade e paradas não planejadas) impede a captura de valor real."
+          }
+        }
+      },
+      "fato_ancora": "A estratégia pragmática de adoção de IA (Davenport, 2018; Westerman et al., 2014) prioriza ganhos incrementais em processos reais (como manutenção preditiva com IoT) em vez de moonshots, integrando capacidade digital, liderança e gestão da mudança."
+    },
+    {
+      "id": "Q038",
+      "numero": 38,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 6,
+      "ponto_titulo": "Metodologias ágeis para desenvolvimento de projetos de inovação",
+      "subassuntos": [
+        "6.1",
+        "6.2",
+        "6.5",
+        "6.7"
+      ],
+      "transversal": "T2",
+      "prioridade": "Altíssima",
+      "ipp": 82,
+      "dificuldade": "Avançada",
+      "bloom": "Análise",
+      "formato": "Asserção-Razão",
+      "fontes_ancora": [
+        "Saltz et al. (Data-Driven Scrum)",
+        "Microsoft TDSP",
+        "Studer et al. (2021 — CRISP-ML(Q))",
+        "Schwaber & Sutherland (2020)"
+      ],
+      "enunciado": "Uma equipe de ciência de dados e engenharia de IA enfrenta dificuldades ao tentar aplicar prazos rígidos de entregas funcionais em Sprints fixas de software tradicional para experimentos exploratórios de modelagem e engenharia de atributos. Considerando o Data-Driven Scrum (DDS) e o Microsoft Team Data Science Process (TDSP), avalie as asserções a seguir e a relação proposta entre elas:\n\nI. Em projetos exploratórios de IA, o Data-Driven Scrum adapta o ciclo ágil ao desacoplar iterações baseadas em capacidade e experimentos de calendários rígidos de entrega, enquanto o Microsoft TDSP estrutura o ciclo iterativo em fases padronizadas com papéis de dados, artefatos compartilhados e controle de versão.\n\nPORQUE\n\nII. Diferentemente da construção determinística de software tradicional, o desenvolvimento de soluções de IA depende da qualidade incerta dos dados e da validação empírica de hipóteses estatísticas, exigindo fluxos experimentais flexíveis e rastreabilidade contínua entre dados, código e modelos.\n\nA respeito dessas asserções, assinale a opção correta:",
+      "alternativas": {
+        "A": "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "B": "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "C": "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "D": "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "E": "As asserções I e II são proposições falsas."
+      },
+      "gabarito": "A",
+      "comentario": {
+        "correta": "A alternativa A está correta. Ambas as asserções são verdadeiras e II justifica diretamente I. Conforme Saltz et al., o Data-Driven Scrum (DDS) ajusta o Scrum à incerteza exploratória usando iterações orientadas a experimentos/capacidade sem atrelar cada experimento a reuniões fixas de sprint de software; paralelamente, o Microsoft TDSP combina estágios iterativos (negócio, dados, modelagem, implantação e aceitação) com papéis e controle de versão. A razão está precisamente na natureza probabilística e experimental da IA descrita em II (Studer et al., 2021).",
+        "incorretas": {
+          "B": {
+            "tipo_erro": "Erro na Relação Causal entre Asserções",
+            "explicacao": "A asserção II explica exatamente a causa estrutural (incerteza de dados e hipóteses estatísticas) que torna necessárias as adaptações metodológicas do DDS e do TDSP apresentadas na asserção I."
+          },
+          "C": {
+            "tipo_erro": "Falsa Rejeição da Asserção II",
+            "explicacao": "A asserção II sintetiza com precisão por que projetos de ML diferem do software determinístico tradicional e demandam experimentação flexível e rastreabilidade."
+          },
+          "D": {
+            "tipo_erro": "Falsa Rejeição da Asserção I",
+            "explicacao": "A asserção I descreve corretamente os mecanismos centrais tanto do Data-Driven Scrum (Saltz et al.) quanto do Microsoft TDSP."
+          },
+          "E": {
+            "tipo_erro": "Falsa Rejeição Integral",
+            "explicacao": "Tanto a caracterização de DDS e TDSP em I quanto a fundamentação da incerteza experimental de IA em II estão corretas."
+          }
+        }
+      },
+      "fato_ancora": "Data-Driven Scrum desacopla iterações de experimentos de cadências rígidas e o Microsoft TDSP padroniza fases, papéis e versionamento em ciência de dados porque a incerteza dos dados e hipóteses estatísticas distingue projetos de IA do software determinístico."
+    },
+    {
+      "id": "Q039",
+      "numero": 39,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 9,
+      "ponto_titulo": "Educação a Distância: planejamento de componentes curriculares, produção de materiais didáticos digitais, gravação de videoaulas e utilização de Ambientes Virtuais de Aprendizagem",
+      "subassuntos": [
+        "9.3",
+        "9.9"
+      ],
+      "transversal": "T8",
+      "prioridade": "Altíssima",
+      "ipp": 80,
+      "dificuldade": "Avançada",
+      "bloom": "Aplicação",
+      "formato": "Múltipla Escolha",
+      "fontes_ancora": [
+        "CAST UDL Guidelines 3.0 (2024)",
+        "Lei nº 13.146/2015 (LBI)",
+        "W3C WCAG / eMAG"
+      ],
+      "enunciado": "Um docente EBTT revisa os materiais didáticos digitais e o Ambiente Virtual de Aprendizagem (AVA) de um curso de capacitação em IA visando assegurar acessibilidade plena e equidade educacional. Considerando a Lei Brasileira de Inclusão (Lei nº 13.146/2015), as diretrizes WCAG/eMAG e a atualização CAST UDL Guidelines 3.0 (2024) do Desenho Universal para a Aprendizagem (DUA), qual prática pedagógica e técnica atende corretamente a esses referenciais?",
+      "alternativas": {
+        "A": "Limitar a acessibilidade à disponibilização tardia de um arquivo PDF escaneado como imagem sem texto alternativo, dispensando legendas e janela ou tradução em LIBRAS nas videoaulas gravadas.",
+        "B": "Adotar exclusivamente um único formato avaliativo rígido e um único canal textual no AVA, tratando o DUA 3.0 como técnica de simplificação que reduz o nível técnico dos conteúdos para alguns alunos.",
+        "C": "Projetar múltiplos meios de engajamento, representação e ação/expressão desde a concepção — incorporando legendas, LIBRAS, audiodescrição, textos alternativos e atenção a identidade e vieses (UDL 3.0).",
+        "D": "Segregar estudantes com deficiência em um ambiente virtual paralelo isolado dos demais colegas, sob a justificativa de que a LBI e as diretrizes WCAG vedam adaptações em AVAs regulares compartilhados.",
+        "E": "Substituir leitores de tela e navegação estruturada por teclado no AVA por instruções visuais baseadas apenas em cores, uma vez que a versão 3.0 do CAST UDL restringe o DUA à estética gráfica das telas."
+      },
+      "gabarito": "C",
+      "comentario": {
+        "correta": "A alternativa C está correta. O Desenho Universal para a Aprendizagem (DUA) na versão CAST UDL Guidelines 3.0 (julho de 2024) estrutura-se em múltiplos meios de engajamento, representação e ação/expressão, incorporando explicitamente identidade, pertencimento, reparação de barreiras sistêmicas e combate a vieses. Em convergência com a LBI (Lei nº 13.146/2015) e os padrões WCAG/eMAG, recursos educacionais digitais e videoaulas devem nascer acessíveis com legendas, LIBRAS, audiodescrição e textos alternativos.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Barreira Digital e Omissão de Recursos Assistivos",
+            "explicacao": "PDFs escaneados sem OCR nem texto alternativo são inacessíveis a leitores de tela, e videoaulas sem legendas/LIBRAS violam a LBI e os princípios do DUA."
+          },
+          "B": {
+            "tipo_erro": "Conceito Distorcido de DUA",
+            "explicacao": "O DUA não reduz o rigor técnico nem impõe canal único; pelo contrário, oferece flexibilidade de representação e expressão mantendo altas expectativas de aprendizagem."
+          },
+          "D": {
+            "tipo_erro": "Prática Segregacionista Contrária à LBI",
+            "explicacao": "A Lei nº 13.146/2015 assegura inclusão educacional em ambientes compartilhados com acessibilidade arquitetônica, comunicacional e digital, e não segregação em AVAs isolados."
+          },
+          "E": {
+            "tipo_erro": "Violação WCAG/eMAG e Erro sobre UDL 3.0",
+            "explicacao": "As diretrizes WCAG/eMAG proíbem depender apenas de cor para transmitir informação e exigem navegabilidade por teclado e compatibilidade com leitores de tela; o UDL 3.0 foca barreiras sistêmicas e inclusão, não mera estética."
+          }
+        }
+      },
+      "fato_ancora": "O CAST UDL 3.0 (2024) articula múltiplos meios de engajamento, representação e ação/expressão com foco em identidade, pertencimento e eliminação de barreiras/vieses, integrando-se à LBI (Lei nº 13.146/2015) e a WCAG/eMAG (legendas, LIBRAS, audiodescrição, texto alternativo)."
+    },
+    {
+      "id": "Q040",
+      "numero": 40,
+      "lote": "Lote 02 — Aprofundamento EBTT",
+      "ponto": 10,
+      "ponto_titulo": "Projetos integradores em Inteligência Artificial",
+      "subassuntos": [
+        "10.1",
+        "10.4",
+        "10.7",
+        "10.8"
+      ],
+      "transversal": "T3",
+      "prioridade": "Crítica",
+      "ipp": 94,
+      "dificuldade": "Avançada",
+      "bloom": "Avaliação",
+      "formato": "Análise de Assertivas",
+      "fontes_ancora": [
+        "Bender (2014)",
+        "Bacich & Moran (2018)",
+        "Resolução CNE/CES nº 7/2018",
+        "Lei nº 13.709/2018 (LGPD)"
+      ],
+      "enunciado": "Ao conceber e conduzir Projetos Integradores na Educação Profissional e Tecnológica (EPT) em Inteligência Artificial em articulação com parceiros públicos ou comunitários, analise as assertivas sobre planejamento, ética e avaliação autêntica:\n\nI. Os projetos devem partir de demandas reais com protagonismo discente e interação dialógica com o parceiro ou comunidade, evitando reduzir a atuação estudantil a prestação de serviço assistencialista unilateral ou exercício descontextualizado.\nII. A utilização de bases de dados fornecidas por parceiros externos requer termos prévios de compromisso e confidencialidade, anonimização adequada e conformidade com a LGPD, sendo inadequado enviá-las sem critério a APIs públicas externas.\nIII. A combinação de portfólio contínuo, relatórios de acompanhamento, autoavaliação, avaliação entre pares e defesa oral em banca fortalece a verificação da autoria individual e mitiga o uso acrítico de IA generativa.\nIV. Na avaliação de projetos em equipe na EPT, recomenda-se aferir exclusivamente o código entregue no último dia letivo, dispensando critérios processuais ou análise de impactos éticos da solução.\n\nÉ correto apenas o que se afirma em:",
+      "alternativas": {
+        "A": "I e II.",
+        "B": "II e IV.",
+        "C": "I e III.",
+        "D": "III e IV.",
+        "E": "I, II e III."
+      },
+      "gabarito": "E",
+      "comentario": {
+        "correta": "A alternativa E está correta porque as assertivas I, II e III traduzem integralmente as boas práticas de Projetos Integradores em IA na EPT: protagonismo estudantil e interação dialógica sem assistencialismo (Bender, 2014; Bacich & Moran, 2018 — em convergência com o princípio da extensão dialógica consolidado na Educação Superior pela Res. CNE/CES nº 7/2018), governança rigorosa de dados parceiros sob a LGPD (Lei nº 13.709/2018) e avaliação multidimensional (portfólio, acompanhamento, autoavaliação, pares e defesa em banca) para verificar autoria e coibir uso acrítico de IA generativa.",
+        "incorretas": {
+          "A": {
+            "tipo_erro": "Omissão de Assertiva Verdadeira (III)",
+            "explicacao": "Deixa de incluir a assertiva III, que apresenta instrumentos essenciais de avaliação autêntica e mitigação de carona (free-riding) e plágio."
+          },
+          "B": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (IV) e Omissão de I e III",
+            "explicacao": "A assertiva IV é falsa porque Projetos Integradores avaliam processo, produto e dimensões éticas de forma contínua, e não apenas código pontual no último dia."
+          },
+          "C": {
+            "tipo_erro": "Omissão de Assertiva Verdadeira (II)",
+            "explicacao": "Omite a assertiva II, que aborda corretamente a proteção de dados reais de parceiros externos, anonimização e conformidade com a LGPD."
+          },
+          "D": {
+            "tipo_erro": "Inclusão de Assertiva Falsa (IV) e Omissão de I e II",
+            "explicacao": "Além de omitir I e II, valida IV, que reduz indevidamente a avaliação de Projeto Integrador à entrega final de código sem critérios processuais ou éticos."
+          }
+        }
+      },
+      "fato_ancora": "Projetos Integradores em EPT exigem demanda real com interação dialógica sem assistencialismo, governança de dados parceiros conforme a LGPD (anonimização e confidencialidade) e avaliação processual/autêntica (portfólio, pares, autoavaliação e banca) para aferir autoria individual."
     }
   ]
 }
